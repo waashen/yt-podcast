@@ -14,6 +14,7 @@ from yt_podcast.youtube import (
     filter_videos,
     parse_channel_feed_xml,
     resolve_channel_id,
+    select_videos_by_recency_and_relatedness,
 )
 
 SAMPLE_ATOM_XML = """<?xml version="1.0" encoding="UTF-8"?>
@@ -150,8 +151,77 @@ class YouTubeTests(unittest.TestCase):
                     max_videos_total=5,
                     now=now,
                 )
-                self.assertEqual([v.video_id for v in kept], ["dup1", "ok_interest"])
-                self.assertEqual(kept[0].source_type, "channel")
+                self.assertEqual([v.video_id for v in kept], ["ok_interest", "dup1"])
+                self.assertEqual(kept[1].source_type, "channel")
+
+    def test_select_videos_prefers_newer_and_related_when_too_many(self) -> None:
+        now = datetime(2026, 11, 29, 12, 0, tzinfo=timezone.utc)
+        # Sorted newest-first: anchor on newest Cloud/Kubernetes video,
+        # prefer a related Cloud/Kubernetes video over a slightly newer cooking video.
+        videos = [
+            DiscoveredVideo(
+                video_id="newest_k8s",
+                title="Kubernetes GKE Autopilot Scaling",
+                channel_name="Google Cloud Tech",
+                channel_id="UC_GC",
+                url="https://www.youtube.com/watch?v=newest_k8s",
+                published_at=now - timedelta(hours=1),
+                duration_seconds=600,
+                description="Cloud Run and Kubernetes GKE cluster scaling.",
+            ),
+            DiscoveredVideo(
+                video_id="unrelated_cooking",
+                title="Sourdough Baking Mastery",
+                channel_name="Kitchen",
+                channel_id="UC_KIT",
+                url="https://www.youtube.com/watch?v=unrelated_cooking",
+                published_at=now - timedelta(hours=6),
+                duration_seconds=600,
+                description="Flour hydration and oven temperature.",
+            ),
+            DiscoveredVideo(
+                video_id="related_k8s",
+                title="Kubernetes Cluster Networking Deep Dive",
+                channel_name="Google Cloud Tech",
+                channel_id="UC_GC",
+                url="https://www.youtube.com/watch?v=related_k8s",
+                published_at=now - timedelta(hours=10),
+                duration_seconds=600,
+                description="GKE Kubernetes pod networking and Cloud scaling.",
+            ),
+        ]
+        selected = select_videos_by_recency_and_relatedness(videos, max_videos=2)
+        self.assertEqual([v.video_id for v in selected], ["newest_k8s", "related_k8s"])
+
+        # When topics have zero overlap, strictly pick the newest videos
+        unrelated = [
+            DiscoveredVideo(
+                video_id="v_new",
+                title="Alpha Quantum Chip",
+                channel_name="C1",
+                channel_id="UC1",
+                url="https://www.youtube.com/watch?v=v_new",
+                published_at=now - timedelta(hours=1),
+            ),
+            DiscoveredVideo(
+                video_id="v_mid",
+                title="Beta Rust Compiler",
+                channel_name="C2",
+                channel_id="UC2",
+                url="https://www.youtube.com/watch?v=v_mid",
+                published_at=now - timedelta(hours=5),
+            ),
+            DiscoveredVideo(
+                video_id="v_old",
+                title="Gamma Sourdough Bread",
+                channel_name="C3",
+                channel_id="UC3",
+                url="https://www.youtube.com/watch?v=v_old",
+                published_at=now - timedelta(hours=20),
+            ),
+        ]
+        picked = select_videos_by_recency_and_relatedness(unrelated, max_videos=2)
+        self.assertEqual([v.video_id for v in picked], ["v_new", "v_mid"])
 
     def test_parse_ytdlp_entry_and_description_fallback(self) -> None:
         entry = {

@@ -355,6 +355,81 @@ def enrich_video_duration(video: DiscoveredVideo) -> None:
         logger.debug("Could not enrich metadata for %s: %s", video.video_id, exc)
 
 
+_STOPWORDS = frozenset({
+    "a", "an", "and", "are", "as", "at", "be", "by", "can", "do", "for",
+    "from", "get", "how", "i", "if", "in", "into", "is", "it", "its", "like",
+    "make", "more", "my", "new", "not", "now", "of", "on", "or", "our", "out",
+    "so", "that", "the", "their", "them", "they", "this", "to", "up", "use",
+    "using", "vs", "was", "we", "what", "when", "where", "which", "who",
+    "why", "will", "with", "you", "your", "youtube", "video", "watch",
+    "subscribe", "http", "https", "www", "com",
+})
+_TOKEN_RE = re.compile(r"[a-z0-9]{2,}|[\u4e00-\u9fff]+")
+
+
+def _extract_topic_tokens(video: DiscoveredVideo) -> set[str]:
+    """Extract normalized meaningful topic tokens from a video's title and description."""
+    text = f"{video.title} {video.description[:500]}".lower()
+    return {
+        tok
+        for tok in _TOKEN_RE.findall(text)
+        if tok not in _STOPWORDS and not tok.isdigit()
+    }
+
+
+def _dice_similarity(tokens_a: set[str], tokens_b: set[str]) -> float:
+    if not tokens_a or not tokens_b:
+        return 0.0
+    overlap = len(tokens_a & tokens_b)
+    return (2.0 * overlap) / (len(tokens_a) + len(tokens_b))
+
+
+def select_videos_by_recency_and_relatedness(
+    videos: list[DiscoveredVideo],
+    max_videos: int,
+) -> list[DiscoveredVideo]:
+    """Select up to max_videos prioritizing recency first, then thematic relatedness.
+
+    Expects ``videos`` sorted newest-first. Anchors on the newest video and greedily
+    picks subsequent videos balancing topic overlap with the selected cluster and recency.
+    """
+    if not videos or max_videos <= 0:
+        return []
+    if len(videos) <= max_videos:
+        return list(videos)
+
+    timestamps = [v.published_at.timestamp() for v in videos]
+    min_ts = min(timestamps)
+    max_ts = max(timestamps)
+    ts_span = max_ts - min_ts
+
+    def _norm_recency(video: DiscoveredVideo) -> float:
+        if ts_span <= 0:
+            return 1.0
+        return (video.published_at.timestamp() - min_ts) / ts_span
+
+    token_cache = {v.video_id: _extract_topic_tokens(v) for v in videos}
+    selected: list[DiscoveredVideo] = [videos[0]]
+    cluster_tokens = set(token_cache[videos[0].video_id])
+    remaining = list(videos[1:])
+
+    while len(selected) < max_videos and remaining:
+        best_idx = max(
+            range(len(remaining)),
+            key=lambda idx: (
+                0.65 * _dice_similarity(token_cache[remaining[idx].video_id], cluster_tokens)
+                + 0.35 * _norm_recency(remaining[idx]),
+                remaining[idx].published_at.timestamp(),
+            ),
+        )
+        chosen = remaining.pop(best_idx)
+        selected.append(chosen)
+        cluster_tokens |= token_cache[chosen.video_id]
+
+    selected.sort(key=lambda v: -v.published_at.timestamp())
+    return selected
+
+
 def filter_videos(
     videos: list[DiscoveredVideo],
     state: StateStore | None,
@@ -392,9 +467,9 @@ def filter_videos(
         filtered.append(video)
 
     filtered.sort(
-        key=lambda v: (0 if v.source_type == "channel" else 1, -v.published_at.timestamp())
+        key=lambda v: (-v.published_at.timestamp(), 0 if v.source_type == "channel" else 1)
     )
-    return filtered[:max_videos_total]
+    return select_videos_by_recency_and_relatedness(filtered, max_videos_total)
 
 
 def _extract_transcript_text(raw_transcript: Any) -> tuple[str, str]:

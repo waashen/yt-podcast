@@ -27,6 +27,7 @@ class DigestResult:
     episode_summary: str
     spoken_script: str
     highlights: list[VideoHighlight]
+    selected_video_ids: list[str] | None = None
 
 
 class StagedPromptReady(Exception):
@@ -166,8 +167,10 @@ def build_podcast_script_prompts(
         v = item.video
         sections.append(
             f"### Source {idx}\n"
+            f"- Video ID: {v.video_id}\n"
             f"- Title: {v.title}\n"
             f"- Channel: {v.channel_name}\n"
+            f"- Published: {v.published_at.strftime('%Y-%m-%d %H:%M UTC')}\n"
             f"- URL: {v.url}\n"
             f"- Highlights:\n{item.highlights_text}\n"
         )
@@ -175,6 +178,11 @@ def build_podcast_script_prompts(
     user_prompt = (
         f"Create a single-host spoken podcast digest in {llm_config.language} dated {today_str}.\n\n"
         f"Style guidance: {llm_config.style_notes}\n\n"
+        "Video Selection Rules (apply BEFORE writing the script):\n"
+        "1. Prefer newer videos first (check each source's Published timestamp).\n"
+        "2. If there are too many candidate videos for a deep, cohesive ~15-minute episode "
+        "(for example > 3-4 videos or unrelated topics), select a thematically related subset "
+        "(typically 2-4 videos anchored on the newest ones) instead of skimming unrelated topics.\n\n"
         "Requirements for the spoken script:\n"
         f"1. Target duration is {llm_config.target_minutes} minutes, which requires roughly "
         f"{min_chars} to {max_chars} Chinese characters (around {target_chars} characters).\n"
@@ -182,17 +190,19 @@ def build_podcast_script_prompts(
         "(you may keep widely known acronyms like AI, LLM, GPU, API when natural to pronounce).\n"
         "3. Structure the episode smoothly:\n"
         "   - Warm opening & today's overview (~200 chars)\n"
-        "   - Deep dive into each video topic with smooth transitions, clear explanations, examples, "
+        "   - Deep dive into each selected video topic with smooth transitions, clear explanations, examples, "
         "and why it matters (~500-900 chars per topic depending on number of videos)\n"
         "   - Synthesis of cross-cutting themes & concise closing sign-off (~200 chars)\n"
         "4. CRITICAL TTS RULES for `===SPOKEN_SCRIPT===`: Write pure spoken prose only. "
         "Do NOT include Markdown (`#`, `*`, `**`, `-`, backticks), bullet points, emojis, stage "
         "directions like `[音乐]` or `(笑)`, or raw `https://` URLs.\n\n"
-        "Output EXACTLY these three tagged blocks in order:\n"
+        "Output EXACTLY these tagged blocks in order:\n"
+        "===SELECTED_VIDEOS===\n"
+        "<comma-separated Video IDs actually covered in this episode>\n"
         "===EPISODE_TITLE===\n"
         "<concise engaging Chinese episode title, 1 line>\n"
         "===SHOW_NOTES===\n"
-        "<concise Chinese episode summary + bullet list of source videos with URLs>\n"
+        "<concise Chinese episode summary + bullet list of ONLY the selected source videos with URLs>\n"
         "===SPOKEN_SCRIPT===\n"
         "<full spoken script ready for TTS>\n\n"
         "Source Highlights:\n" + "\n".join(sections)
@@ -220,12 +230,44 @@ def format_default_show_notes(videos: list[DiscoveredVideo]) -> str:
     return "\n".join(lines)
 
 
+def _parse_selected_video_ids(
+    raw_text: str, videos: list[DiscoveredVideo]
+) -> list[str] | None:
+    selected_match = re.search(
+        r"===SELECTED_VIDEOS===\s*(.*?)\s*(?====EPISODE_TITLE===|===SHOW_NOTES===|===SPOKEN_SCRIPT===|\Z)",
+        raw_text,
+        flags=re.DOTALL,
+    )
+    if not selected_match:
+        return None
+    raw_block = selected_match.group(1)
+    tokens = [
+        tok.strip(" -*•`\"'")
+        for tok in re.split(r"[\s,，;；]+", raw_block)
+        if tok.strip(" -*•`\"'")
+    ]
+    if not tokens:
+        return None
+    if not videos:
+        return tokens
+    valid_ids = {v.video_id for v in videos}
+    matched = [tok for tok in tokens if tok in valid_ids]
+    return matched or None
+
+
 def parse_digest_response(
     raw_text: str,
     videos: list[DiscoveredVideo],
     highlights: list[VideoHighlight] | None = None,
 ) -> DigestResult:
     """Parse tagged LLM output (or plain script fallback) into DigestResult."""
+    selected_video_ids = _parse_selected_video_ids(raw_text, videos)
+    effective_videos = (
+        [v for v in videos if v.video_id in set(selected_video_ids)]
+        if selected_video_ids and videos
+        else videos
+    )
+
     title_match = re.search(
         r"===EPISODE_TITLE===\s*(.*?)\s*(?====SHOW_NOTES===|===SPOKEN_SCRIPT===|\Z)",
         raw_text,
@@ -255,12 +297,12 @@ def parse_digest_response(
         episode_summary = (
             notes_match.group(1).strip()
             if notes_match and notes_match.group(1).strip()
-            else format_default_show_notes(videos)
+            else format_default_show_notes(effective_videos)
         )
     else:
         raw_script = raw_text
         episode_title = default_title
-        episode_summary = format_default_show_notes(videos)
+        episode_summary = format_default_show_notes(effective_videos)
 
     spoken_script = clean_spoken_script(raw_script)
     if not spoken_script:
@@ -273,6 +315,7 @@ def parse_digest_response(
         else episode_summary,
         spoken_script=spoken_script,
         highlights=highlights or [],
+        selected_video_ids=selected_video_ids,
     )
 
 

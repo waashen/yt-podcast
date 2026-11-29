@@ -187,6 +187,65 @@ class PipelineTests(unittest.TestCase):
             with StateStore(cfg.paths.state_db) as state:
                 self.assertTrue(state.is_video_seen("vid_staged_42"))
 
+    def test_selected_videos_subset_only_marks_chosen_seen(self) -> None:
+        frame = _synthetic_frame()
+
+        async def fake_synth(text: str, voice: str, rate: str, pitch: str) -> bytes:
+            return frame * 80
+
+        v1 = DiscoveredVideo(
+            video_id="vid_chosen",
+            title="New Cloud AI Update",
+            channel_name="Google Cloud Tech",
+            channel_id="UC_GC",
+            url="https://www.youtube.com/watch?v=vid_chosen",
+            published_at=datetime(2026, 11, 28, 12, 0, tzinfo=timezone.utc),
+            duration_seconds=500,
+            transcript="New Cloud AI features.",
+            transcript_language="en",
+        )
+        v2 = DiscoveredVideo(
+            video_id="vid_skipped",
+            title="Unrelated Older Topic",
+            channel_name="Other",
+            channel_id="UC_OTH",
+            url="https://www.youtube.com/watch?v=vid_skipped",
+            published_at=datetime(2026, 11, 20, 12, 0, tzinfo=timezone.utc),
+            duration_seconds=500,
+            transcript="Unrelated topic.",
+            transcript_language="en",
+        )
+
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            cfg = self._make_config(root)
+            cfg.llm.provider = "staged"
+
+            staged = run_pipeline(cfg, videos_override=[v1, v2])
+            assert staged.staged_prompt_path is not None
+            stamp = staged.staged_prompt_path.stem.removeprefix("prompt_")
+            script_file = staged.staged_prompt_path.parent / f"script_{stamp}.txt"
+            script_file.write_text(
+                "===SELECTED_VIDEOS===\nvid_chosen\n"
+                "===EPISODE_TITLE===\n精选最新云端动态\n"
+                "===SHOW_NOTES===\n仅收录最新相关视频。\n"
+                "===SPOKEN_SCRIPT===\n大家好，今天重点分享最新的云端 AI 进展。",
+                encoding="utf-8",
+            )
+
+            resumed = run_pipeline(
+                cfg,
+                from_script=script_file,
+                chunk_synthesizer=fake_synth,
+            )
+            assert resumed.episode is not None
+            self.assertEqual(resumed.episode.video_ids, ["vid_chosen"])
+            self.assertEqual(len(resumed.episode.source_links), 1)
+            self.assertEqual(resumed.episode.source_links[0]["video_id"], "vid_chosen")
+            with StateStore(cfg.paths.state_db) as state:
+                self.assertTrue(state.is_video_seen("vid_chosen"))
+                self.assertFalse(state.is_video_seen("vid_skipped"))
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -115,6 +115,13 @@ def run_pipeline(
         audio_url = publisher.audio_url_for(audio_filename)
         byte_size = mp3_path.stat().st_size
 
+        used_videos = videos
+        if digest.selected_video_ids and videos:
+            selected_set = set(digest.selected_video_ids)
+            filtered_used = [v for v in videos if v.video_id in selected_set]
+            if filtered_used:
+                used_videos = filtered_used
+
         source_links = [
             {
                 "video_id": v.video_id,
@@ -122,7 +129,7 @@ def run_pipeline(
                 "channel_name": v.channel_name,
                 "url": v.url,
             }
-            for v in videos
+            for v in used_videos
         ]
 
         episode = EpisodeRecord(
@@ -134,12 +141,12 @@ def run_pipeline(
             byte_size=byte_size,
             duration_seconds=duration_seconds,
             published_at=now,
-            video_ids=[v.video_id for v in videos],
+            video_ids=[v.video_id for v in used_videos],
             source_links=source_links,
         )
 
         state.record_episode(episode)
-        if videos:
+        if used_videos:
             state.mark_videos_seen(
                 [
                     {
@@ -149,7 +156,7 @@ def run_pipeline(
                         "url": v.url,
                         "published_at": v.published_at.isoformat(),
                     }
-                    for v in videos
+                    for v in used_videos
                 ]
             )
 

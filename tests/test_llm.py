@@ -8,6 +8,8 @@ import unittest
 from yt_podcast.config import LLMConfig
 from yt_podcast.llm import (
     StagedPromptReady,
+    VideoHighlight,
+    build_podcast_script_prompts,
     clean_spoken_script,
     generate_digest,
     parse_digest_response,
@@ -92,6 +94,39 @@ class LLMTests(unittest.TestCase):
             self.assertTrue(ctx.exception.prompt_path.is_file())
             prompt_content = ctx.exception.prompt_path.read_text(encoding="utf-8")
             self.assertIn("Fast LLM Serving", prompt_content)
+
+    def test_prompt_curation_rules_and_selected_videos_parsing(self) -> None:
+        v1 = _sample_video()
+        v2 = DiscoveredVideo(
+            video_id="vid2",
+            title="Cloud Run GPU Scaling",
+            channel_name="Google Cloud Tech",
+            channel_id="UC_GC",
+            url="https://www.youtube.com/watch?v=vid2",
+            published_at=datetime(2026, 11, 25, 12, 0, tzinfo=timezone.utc),
+            duration_seconds=600,
+            transcript="Serverless GPU scaling on Cloud Run.",
+            transcript_language="en",
+        )
+        cfg = LLMConfig(provider="staged")
+        _, user_prompt = build_podcast_script_prompts(
+            [VideoHighlight(v1, "h1"), VideoHighlight(v2, "h2")], cfg
+        )
+        self.assertIn("Video ID: vid2", user_prompt)
+        self.assertIn("Published: 2026-11-25 12:00 UTC", user_prompt)
+        self.assertIn("Prefer newer videos first", user_prompt)
+        self.assertIn("===SELECTED_VIDEOS===", user_prompt)
+
+        parsed = parse_digest_response(
+            "===SELECTED_VIDEOS===\nvid2\n"
+            "===EPISODE_TITLE===\nCloud Run GPU\n"
+            "===SHOW_NOTES===\n\n"
+            "===SPOKEN_SCRIPT===\n大家好，今天聊聊 Cloud Run GPU。",
+            videos=[v1, v2],
+        )
+        self.assertEqual(parsed.selected_video_ids, ["vid2"])
+        self.assertIn("Cloud Run GPU Scaling", parsed.episode_summary)
+        self.assertNotIn("Fast LLM Serving", parsed.episode_summary)
 
 
 if __name__ == "__main__":
