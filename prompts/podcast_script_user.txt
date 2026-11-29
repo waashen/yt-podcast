@@ -1,0 +1,29 @@
+Create a single-host spoken podcast digest in {language} dated {today_str}.
+
+Style guidance: {style_notes}
+
+Video Selection Rules (apply BEFORE writing the script):
+1. Prefer newer videos first (check each source's Published timestamp).
+2. If there are too many candidate videos for a deep, cohesive ~{target_minutes}-minute episode (for example > 3-4 videos or unrelated topics), select a thematically related subset (typically 2-4 videos anchored on the newest ones) instead of skimming unrelated topics.
+
+Requirements for the spoken script:
+1. Target duration is {target_minutes} minutes, which requires roughly {min_chars} to {max_chars} Chinese characters (around {target_chars} characters).
+2. Translate and localize all English or non-Chinese terminology naturally into spoken Chinese (you may keep widely known acronyms like AI, LLM, GPU, API when natural to pronounce).
+3. Structure the episode smoothly:
+   - Warm opening & today's overview (~200 chars)
+   - Deep dive into each selected video topic with smooth transitions, clear explanations, examples, and why it matters (~500-900 chars per topic depending on number of videos)
+   - Synthesis of cross-cutting themes & concise closing sign-off (~200 chars)
+4. CRITICAL TTS RULES for `===SPOKEN_SCRIPT===`: Write pure spoken prose only. Do NOT include Markdown (`#`, `*`, `**`, `-`, backticks), bullet points, emojis, stage directions like `[音乐]` or `(笑)`, or raw `https://` URLs.
+
+Output EXACTLY these tagged blocks in order:
+===SELECTED_VIDEOS===
+<comma-separated Video IDs actually covered in this episode>
+===EPISODE_TITLE===
+<concise engaging Chinese episode title, 1 line>
+===SHOW_NOTES===
+<concise Chinese episode summary + bullet list of ONLY the selected source videos with URLs>
+===SPOKEN_SCRIPT===
+<full spoken script ready for TTS>
+
+Source Highlights:
+{sources}

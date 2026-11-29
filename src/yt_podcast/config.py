@@ -87,6 +87,7 @@ class PathsConfig:
     state_db: Path = Path("data/state.db")
     staged_dir: Path = Path("data/staged")
     work_dir: Path = Path("data/work")
+    prompts_dir: Path = Path("prompts")
 
 
 @dataclass(slots=True)
@@ -166,7 +167,7 @@ def load_config(config_path: str | Path = "config.toml") -> AppConfig:
         publishing.output_dir = _resolve_path(project_root, publishing.output_dir)
 
     paths_raw = dict(raw.get("paths") or {})
-    for key in ("state_db", "staged_dir", "work_dir"):
+    for key in ("state_db", "staged_dir", "work_dir", "prompts_dir"):
         if key in paths_raw:
             paths_raw[key] = _resolve_path(project_root, paths_raw[key])
     paths = _build_section(PathsConfig, paths_raw)
@@ -184,6 +185,11 @@ def load_config(config_path: str | Path = "config.toml") -> AppConfig:
         paths.work_dir
         if paths.work_dir.is_absolute()
         else _resolve_path(project_root, paths.work_dir)
+    )
+    paths.prompts_dir = (
+        paths.prompts_dir
+        if paths.prompts_dir.is_absolute()
+        else _resolve_path(project_root, paths.prompts_dir)
     )
 
     _validate_config(discovery, llm, tts, publishing)

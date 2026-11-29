@@ -14,6 +14,88 @@ from typing import Protocol
 from yt_podcast.config import LLMConfig
 from yt_podcast.youtube import DiscoveredVideo
 
+DEFAULT_PROMPTS_DIR = Path(__file__).resolve().parents[2] / "prompts"
+
+_FALLBACK_VIDEO_HIGHLIGHTS_SYSTEM = (
+    "You are an expert technical editor and bilingual analyst. "
+    "Extract the most valuable, concrete insights from a YouTube video transcript "
+    "or description, removing sponsor reads, fluff, and filler."
+)
+_FALLBACK_VIDEO_HIGHLIGHTS_USER = (
+    "Analyze this video and extract 4 to 7 high-signal highlights in {target_language} "
+    "(translating cleanly if the source is in another language).\n\n"
+    "Title: {title}\n"
+    "Channel: {channel_name}\n"
+    "Published: {published}\n"
+    "URL: {url}\n"
+    "Source Type: {source_kind} ({transcript_language})\n\n"
+    "Include:\n"
+    "1. Core thesis / main news or engineering takeaway\n"
+    "2. Concrete numbers, benchmarks, architecture details, or actionable advice\n"
+    "3. Why it matters for practitioners\n\n"
+    "Content:\n{content}"
+)
+_FALLBACK_PODCAST_SCRIPT_SYSTEM = (
+    "You are the host and chief writer of a popular Mandarin Chinese technology podcast. "
+    "You turn multi-source video highlights into an engaging, deeply informative, natural "
+    "spoken audio monologue. You MUST output the exact tagged sections requested."
+)
+_FALLBACK_PODCAST_SCRIPT_USER = (
+    "Create a single-host spoken podcast digest in {language} dated {today_str}.\n\n"
+    "Style guidance: {style_notes}\n\n"
+    "Video Selection Rules (apply BEFORE writing the script):\n"
+    "1. Prefer newer videos first (check each source's Published timestamp).\n"
+    "2. If there are too many candidate videos for a deep, cohesive ~{target_minutes}-minute episode "
+    "(for example > 3-4 videos or unrelated topics), select a thematically related subset "
+    "(typically 2-4 videos anchored on the newest ones) instead of skimming unrelated topics.\n\n"
+    "Requirements for the spoken script:\n"
+    "1. Target duration is {target_minutes} minutes, which requires roughly "
+    "{min_chars} to {max_chars} Chinese characters (around {target_chars} characters).\n"
+    "2. Translate and localize all English or non-Chinese terminology naturally into spoken Chinese "
+    "(you may keep widely known acronyms like AI, LLM, GPU, API when natural to pronounce).\n"
+    "3. Structure the episode smoothly:\n"
+    "   - Warm opening & today's overview (~200 chars)\n"
+    "   - Deep dive into each selected video topic with smooth transitions, clear explanations, examples, "
+    "and why it matters (~500-900 chars per topic depending on number of videos)\n"
+    "   - Synthesis of cross-cutting themes & concise closing sign-off (~200 chars)\n"
+    "4. CRITICAL TTS RULES for `===SPOKEN_SCRIPT===`: Write pure spoken prose only. "
+    "Do NOT include Markdown (`#`, `*`, `**`, `-`, backticks), bullet points, emojis, stage "
+    "directions like `[音乐]` or `(笑)`, or raw `https://` URLs.\n\n"
+    "Output EXACTLY these tagged blocks in order:\n"
+    "===SELECTED_VIDEOS===\n"
+    "<comma-separated Video IDs actually covered in this episode>\n"
+    "===EPISODE_TITLE===\n"
+    "<concise engaging Chinese episode title, 1 line>\n"
+    "===SHOW_NOTES===\n"
+    "<concise Chinese episode summary + bullet list of ONLY the selected source videos with URLs>\n"
+    "===SPOKEN_SCRIPT===\n"
+    "<full spoken script ready for TTS>\n\n"
+    "Source Highlights:\n{sources}"
+)
+
+
+def load_prompt_template(
+    filename: str, prompts_dir: Path | None = None, fallback: str = ""
+) -> str:
+    """Load a prompt template from prompts_dir (or DEFAULT_PROMPTS_DIR), with fallback."""
+    candidates: list[Path] = []
+    if prompts_dir is not None:
+        candidates.append(Path(prompts_dir) / filename)
+    candidates.append(DEFAULT_PROMPTS_DIR / filename)
+    for path in candidates:
+        if path.is_file():
+            return path.read_text(encoding="utf-8").strip()
+    return fallback
+
+
+def _render_template(template: str, values: dict[str, object]) -> str:
+    """Render known {key} placeholders in a single pass without touching literal braces."""
+    if not values:
+        return template
+    keys = "|".join(re.escape(k) for k in values)
+    pattern = re.compile(rf"\{{({keys})\}}")
+    return pattern.sub(lambda m: str(values[m.group(1)]), template)
+
 
 @dataclass(slots=True)
 class VideoHighlight:
@@ -121,34 +203,42 @@ def create_llm_client(config: LLMConfig) -> LLMClient:
 
 
 def build_video_highlight_prompts(
-    video: DiscoveredVideo, target_language: str
+    video: DiscoveredVideo,
+    target_language: str,
+    prompts_dir: Path | None = None,
 ) -> tuple[str, str]:
     """Build pass-1 system and user prompts to extract key highlights from one video."""
-    system_prompt = (
-        "You are an expert technical editor and bilingual analyst. "
-        "Extract the most valuable, concrete insights from a YouTube video transcript "
-        "or description, removing sponsor reads, fluff, and filler."
+    system_prompt = load_prompt_template(
+        "video_highlights_system.txt",
+        prompts_dir=prompts_dir,
+        fallback=_FALLBACK_VIDEO_HIGHLIGHTS_SYSTEM,
+    )
+    user_template = load_prompt_template(
+        "video_highlights_user.txt",
+        prompts_dir=prompts_dir,
+        fallback=_FALLBACK_VIDEO_HIGHLIGHTS_USER,
     )
     source_kind = "Transcript" if video.transcript_language != "description" else "Description"
-    user_prompt = (
-        f"Analyze this video and extract 4 to 7 high-signal highlights in {target_language} "
-        f"(translating cleanly if the source is in another language).\n\n"
-        f"Title: {video.title}\n"
-        f"Channel: {video.channel_name}\n"
-        f"Published: {video.published_at.strftime('%Y-%m-%d')}\n"
-        f"URL: {video.url}\n"
-        f"Source Type: {source_kind} ({video.transcript_language})\n\n"
-        "Include:\n"
-        "1. Core thesis / main news or engineering takeaway\n"
-        "2. Concrete numbers, benchmarks, architecture details, or actionable advice\n"
-        "3. Why it matters for practitioners\n\n"
-        f"Content:\n{video.transcript or video.description or video.title}"
+    user_prompt = _render_template(
+        user_template,
+        {
+            "target_language": target_language,
+            "title": video.title,
+            "channel_name": video.channel_name,
+            "published": video.published_at.strftime("%Y-%m-%d"),
+            "url": video.url,
+            "source_kind": source_kind,
+            "transcript_language": video.transcript_language,
+            "content": video.transcript or video.description or video.title,
+        },
     )
     return system_prompt, user_prompt
 
 
 def build_podcast_script_prompts(
-    highlights: list[VideoHighlight], llm_config: LLMConfig
+    highlights: list[VideoHighlight],
+    llm_config: LLMConfig,
+    prompts_dir: Path | None = None,
 ) -> tuple[str, str]:
     """Build pass-2 system and user prompts to synthesize a ~15-minute Chinese podcast script."""
     target_chars = llm_config.target_chars
@@ -156,10 +246,15 @@ def build_podcast_script_prompts(
     max_chars = int(target_chars * 1.15)
     today_str = datetime.now(timezone.utc).strftime("%Y年%m月%d日")
 
-    system_prompt = (
-        "You are the host and chief writer of a popular Mandarin Chinese technology podcast. "
-        "You turn multi-source video highlights into an engaging, deeply informative, natural "
-        "spoken audio monologue. You MUST output the exact tagged sections requested."
+    system_prompt = load_prompt_template(
+        "podcast_script_system.txt",
+        prompts_dir=prompts_dir,
+        fallback=_FALLBACK_PODCAST_SCRIPT_SYSTEM,
+    )
+    user_template = load_prompt_template(
+        "podcast_script_user.txt",
+        prompts_dir=prompts_dir,
+        fallback=_FALLBACK_PODCAST_SCRIPT_USER,
     )
 
     sections: list[str] = []
@@ -175,37 +270,18 @@ def build_podcast_script_prompts(
             f"- Highlights:\n{item.highlights_text}\n"
         )
 
-    user_prompt = (
-        f"Create a single-host spoken podcast digest in {llm_config.language} dated {today_str}.\n\n"
-        f"Style guidance: {llm_config.style_notes}\n\n"
-        "Video Selection Rules (apply BEFORE writing the script):\n"
-        "1. Prefer newer videos first (check each source's Published timestamp).\n"
-        "2. If there are too many candidate videos for a deep, cohesive ~15-minute episode "
-        "(for example > 3-4 videos or unrelated topics), select a thematically related subset "
-        "(typically 2-4 videos anchored on the newest ones) instead of skimming unrelated topics.\n\n"
-        "Requirements for the spoken script:\n"
-        f"1. Target duration is {llm_config.target_minutes} minutes, which requires roughly "
-        f"{min_chars} to {max_chars} Chinese characters (around {target_chars} characters).\n"
-        "2. Translate and localize all English or non-Chinese terminology naturally into spoken Chinese "
-        "(you may keep widely known acronyms like AI, LLM, GPU, API when natural to pronounce).\n"
-        "3. Structure the episode smoothly:\n"
-        "   - Warm opening & today's overview (~200 chars)\n"
-        "   - Deep dive into each selected video topic with smooth transitions, clear explanations, examples, "
-        "and why it matters (~500-900 chars per topic depending on number of videos)\n"
-        "   - Synthesis of cross-cutting themes & concise closing sign-off (~200 chars)\n"
-        "4. CRITICAL TTS RULES for `===SPOKEN_SCRIPT===`: Write pure spoken prose only. "
-        "Do NOT include Markdown (`#`, `*`, `**`, `-`, backticks), bullet points, emojis, stage "
-        "directions like `[音乐]` or `(笑)`, or raw `https://` URLs.\n\n"
-        "Output EXACTLY these tagged blocks in order:\n"
-        "===SELECTED_VIDEOS===\n"
-        "<comma-separated Video IDs actually covered in this episode>\n"
-        "===EPISODE_TITLE===\n"
-        "<concise engaging Chinese episode title, 1 line>\n"
-        "===SHOW_NOTES===\n"
-        "<concise Chinese episode summary + bullet list of ONLY the selected source videos with URLs>\n"
-        "===SPOKEN_SCRIPT===\n"
-        "<full spoken script ready for TTS>\n\n"
-        "Source Highlights:\n" + "\n".join(sections)
+    user_prompt = _render_template(
+        user_template,
+        {
+            "language": llm_config.language,
+            "today_str": today_str,
+            "style_notes": llm_config.style_notes,
+            "target_minutes": llm_config.target_minutes,
+            "min_chars": min_chars,
+            "max_chars": max_chars,
+            "target_chars": target_chars,
+            "sources": "\n".join(sections),
+        },
     )
     return system_prompt, user_prompt
 
@@ -323,6 +399,7 @@ def write_staged_prompt_file(
     videos: list[DiscoveredVideo],
     llm_config: LLMConfig,
     staged_dir: Path,
+    prompts_dir: Path | None = None,
 ) -> Path:
     """Write a complete combined prompt file for manual/Antigravity chat execution."""
     staged_dir.mkdir(parents=True, exist_ok=True)
@@ -337,7 +414,7 @@ def write_staged_prompt_file(
         for v in videos
     ]
     system_prompt, user_prompt = build_podcast_script_prompts(
-        dummy_highlights, llm_config
+        dummy_highlights, llm_config, prompts_dir=prompts_dir
     )
     content = (
         "# yt-podcast Staged Prompt\n\n"
@@ -418,23 +495,30 @@ def generate_digest(
     llm_config: LLMConfig,
     staged_dir: Path,
     client: LLMClient | None = None,
+    prompts_dir: Path | None = None,
 ) -> DigestResult:
     """Run two-pass highlight extraction + Chinese podcast script synthesis."""
     if not videos:
         raise ValueError("Cannot generate digest with zero videos.")
 
     if llm_config.provider == "staged" and client is None:
-        prompt_path = write_staged_prompt_file(videos, llm_config, staged_dir)
+        prompt_path = write_staged_prompt_file(
+            videos, llm_config, staged_dir, prompts_dir=prompts_dir
+        )
         raise StagedPromptReady(prompt_path, [v.video_id for v in videos])
 
     active_client = client or create_llm_client(llm_config)
 
     highlights: list[VideoHighlight] = []
     for video in videos:
-        sys_p, usr_p = build_video_highlight_prompts(video, llm_config.language)
+        sys_p, usr_p = build_video_highlight_prompts(
+            video, llm_config.language, prompts_dir=prompts_dir
+        )
         summary_text = active_client.generate(sys_p, usr_p)
         highlights.append(VideoHighlight(video=video, highlights_text=summary_text))
 
-    sys_script, usr_script = build_podcast_script_prompts(highlights, llm_config)
+    sys_script, usr_script = build_podcast_script_prompts(
+        highlights, llm_config, prompts_dir=prompts_dir
+    )
     raw_output = active_client.generate(sys_script, usr_script)
     return parse_digest_response(raw_output, videos=videos, highlights=highlights)

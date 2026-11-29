@@ -78,6 +78,7 @@ def run_pipeline(
                     llm_config=config.llm,
                     staged_dir=config.paths.staged_dir,
                     client=llm_client,
+                    prompts_dir=config.paths.prompts_dir,
                 )
             except StagedPromptReady as staged_exc:
                 return PipelineResult(

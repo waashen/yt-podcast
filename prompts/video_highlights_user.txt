@@ -1,0 +1,15 @@
+Analyze this video and extract 4 to 7 high-signal highlights in {target_language} (translating cleanly if the source is in another language).
+
+Title: {title}
+Channel: {channel_name}
+Published: {published}
+URL: {url}
+Source Type: {source_kind} ({transcript_language})
+
+Include:
+1. Core thesis / main news or engineering takeaway
+2. Concrete numbers, benchmarks, architecture details, or actionable advice
+3. Why it matters for practitioners
+
+Content:
+{content}

@@ -7,9 +7,11 @@ import unittest
 
 from yt_podcast.config import LLMConfig
 from yt_podcast.llm import (
+    DEFAULT_PROMPTS_DIR,
     StagedPromptReady,
     VideoHighlight,
     build_podcast_script_prompts,
+    build_video_highlight_prompts,
     clean_spoken_script,
     generate_digest,
     parse_digest_response,
@@ -127,6 +129,47 @@ class LLMTests(unittest.TestCase):
         self.assertEqual(parsed.selected_video_ids, ["vid2"])
         self.assertIn("Cloud Run GPU Scaling", parsed.episode_summary)
         self.assertNotIn("Fast LLM Serving", parsed.episode_summary)
+
+    def test_prompt_files_exist_and_custom_prompts_dir_overrides(self) -> None:
+        for fname in (
+            "video_highlights_system.txt",
+            "video_highlights_user.txt",
+            "podcast_script_system.txt",
+            "podcast_script_user.txt",
+        ):
+            self.assertTrue((DEFAULT_PROMPTS_DIR / fname).is_file(), f"Missing {fname}")
+
+        v = _sample_video()
+        v.transcript = "Transcript mentioning literal {title} placeholder."
+        with tempfile.TemporaryDirectory() as tmp:
+            pdir = Path(tmp) / "prompts"
+            pdir.mkdir()
+            (pdir / "video_highlights_system.txt").write_text(
+                "CUSTOM HIGHLIGHTS SYS {literal_braces}", encoding="utf-8"
+            )
+            (pdir / "video_highlights_user.txt").write_text(
+                "LANG={target_language} TITLE={title} BODY={content} KEEP={unknown}",
+                encoding="utf-8",
+            )
+            (pdir / "podcast_script_system.txt").write_text(
+                "CUSTOM PODCAST SYS", encoding="utf-8"
+            )
+            (pdir / "podcast_script_user.txt").write_text(
+                "HOST={language} TARGET={target_chars}\n{sources}", encoding="utf-8"
+            )
+
+            sys_h, usr_h = build_video_highlight_prompts(v, "zh-CN", prompts_dir=pdir)
+            self.assertEqual(sys_h, "CUSTOM HIGHLIGHTS SYS {literal_braces}")
+            self.assertIn("LANG=zh-CN TITLE=Fast LLM Serving", usr_h)
+            self.assertIn("Transcript mentioning literal {title} placeholder.", usr_h)
+            self.assertIn("KEEP={unknown}", usr_h)
+
+            sys_p, usr_p = build_podcast_script_prompts(
+                [VideoHighlight(v, "hi")], LLMConfig(), prompts_dir=pdir
+            )
+            self.assertEqual(sys_p, "CUSTOM PODCAST SYS")
+            self.assertIn("HOST=zh-CN TARGET=3600", usr_p)
+            self.assertIn("Video ID: vid1", usr_p)
 
 
 if __name__ == "__main__":
