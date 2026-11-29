@@ -10,6 +10,11 @@ import sys
 from typing import Sequence
 
 from yt_podcast.config import AppConfig, load_config
+from yt_podcast.conversations import (
+    DEFAULT_AUTOMATION_TAG,
+    DEFAULT_AUTOMATION_TITLE_PREFIX,
+    run_cleanup_from_env,
+)
 from yt_podcast.llm import clean_spoken_script, parse_digest_response
 from yt_podcast.pipeline import rebuild_feed, run_pipeline
 from yt_podcast.state import StateStore
@@ -183,6 +188,30 @@ def _cmd_rebuild_feed(args: argparse.Namespace) -> int:
     return 0
 
 
+def _cmd_cleanup_conversations(args: argparse.Namespace) -> int:
+    res = run_cleanup_from_env(
+        older_than_days=args.days,
+        tag=args.tag,
+        title_prefix=args.title_prefix,
+        tag_current=args.tag_current,
+        dry_run=args.dry_run,
+    )
+    if res is None:
+        print("ConversationService env vars not set; skipped conversation cleanup.")
+        return 0
+
+    mode = "[dry-run] Would delete" if args.dry_run else "Deleted"
+    print(
+        f"Conversations scanned: {res.scanned} | Matched automation: {res.matched} | "
+        f"{mode}: {len(res.deleted)}"
+    )
+    for item in res.deleted:
+        print(f"  - {item['id']} ({item['createTime']}): {item['title']}")
+    if res.skipped:
+        print(f"Skipped counts: {res.skipped}")
+    return 0
+
+
 def _cmd_install_schedule(args: argparse.Namespace) -> int:
     cfg: AppConfig = load_config(args.config)
     if not (0 <= args.hour <= 23) or not (0 <= args.minute <= 59):
@@ -304,6 +333,39 @@ def build_parser() -> argparse.ArgumentParser:
     p_tts.add_argument("--voice", default=None, help="Override tts.voice from config.toml")
     p_tts.add_argument("-v", "--verbose", action="store_true", help="Enable debug logs.")
     p_tts.set_defaults(func=_cmd_tts)
+
+    p_clean = sub.add_parser(
+        "cleanup-conversations",
+        help="Prune old Antigravity conversations created by this automation.",
+    )
+    p_clean.add_argument(
+        "--days",
+        type=float,
+        default=3.0,
+        help="Delete matching idle/unpinned conversations older than N days (default: 3).",
+    )
+    p_clean.add_argument(
+        "--tag",
+        default=DEFAULT_AUTOMATION_TAG,
+        help=f"Automation tag to match (default: {DEFAULT_AUTOMATION_TAG})",
+    )
+    p_clean.add_argument(
+        "--title-prefix",
+        default=DEFAULT_AUTOMATION_TITLE_PREFIX,
+        help=f"Title prefix to match (default: {DEFAULT_AUTOMATION_TITLE_PREFIX})",
+    )
+    p_clean.add_argument(
+        "--tag-current",
+        action="store_true",
+        help="Tag the current conversation if it matches this automation.",
+    )
+    p_clean.add_argument(
+        "--dry-run",
+        action="store_true",
+        help="Preview conversations that would be deleted without deleting them.",
+    )
+    p_clean.add_argument("-v", "--verbose", action="store_true", help="Enable debug logs.")
+    p_clean.set_defaults(func=_cmd_cleanup_conversations)
 
     return parser
 

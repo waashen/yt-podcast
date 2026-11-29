@@ -11,4 +11,9 @@ if [ -x "$PROJECT_DIR/.venv/bin/python3" ]; then
 fi
 
 export PYTHONPATH="$PROJECT_DIR/src${PYTHONPATH:+:$PYTHONPATH}"
-"$PYTHON_BIN" -m yt_podcast.cli run --config "$PROJECT_DIR/config.toml" "$@"
+if [ "${1:-}" = "cleanup-conversations" ]; then
+  shift
+  "$PYTHON_BIN" -m yt_podcast.cli cleanup-conversations "$@"
+else
+  "$PYTHON_BIN" -m yt_podcast.cli run --config "$PROJECT_DIR/config.toml" "$@"
+fi
