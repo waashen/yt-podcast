@@ -6,7 +6,7 @@
     <description>自动追踪关注的 YouTube 频道与技术兴趣主题，提炼核心洞察并翻译生成约 15 分钟的中文音频播客。</description>
     <language>zh-cn</language>
     <generator>yt-podcast</generator>
-    <lastBuildDate>Sat, 28 Nov 2026 06:06:15 +0000</lastBuildDate>
+    <lastBuildDate>Sun, 29 Nov 2026 10:01:36 +0000</lastBuildDate>
     <atom:link href="https://waashen.github.io/yt-podcast/feed.xml" rel="self" type="application/rss+xml" />
     <itunes:subtitle>YouTube 频道与前沿技术自动摘要（中文版）</itunes:subtitle>
     <itunes:author>AI Podcast Digest</itunes:author>
@@ -17,6 +17,33 @@
       <itunes:name>AI Podcast Digest</itunes:name>
       <itunes:email>podcast@example.com</itunes:email>
     </itunes:owner>
+    <item>
+      <title>从动作自动补全到揪出大模型裁判幻觉：Workday与ZoomInfo的系统一实战</title>
+      <guid isPermaLink="false">yt-podcast-digest_20261129_100136_ff9a0d</guid>
+      <pubDate>Sun, 29 Nov 2026 10:01:36 +0000</pubDate>
+      <description>本期节目继续追踪 AI 工程架构向“系统一快思考决策模型”演进的一线实践，深度拆解来自 AI Engineer 大会的两场重磅企业级分享：首先看人力与财务软件巨头 Workday 的 Scott Roberts 如何利用毫秒级决策模型打通从前端 UI 到后端数据库的全链路——在前端将传统的文字联想升级为“动作自动补全”，边打字边以每百万次约 20 美元的超低成本动态渲染交互卡片，达成 96% 的意图分流准确率；在后端直接用 DuckDB 加自定义 SQL 函数替代繁琐的向量数据库与重排流水线，2.3 秒横扫 117 份简历并识破关键词陷阱。随后看商业智能平台 ZoomInfo 的 Brian Kennedy 如何揭开“大模型当裁判（LLM-as-a-Judge）”的幻觉黑洞——当线上智能体捏造邮件发送记录而通用裁判准确率仅有 65%、漏放超四分之一错误步骤时，团队如何对照工具调用回执拆解出 7 道是非题，在 3.7 万次影子测试中将故障拦截率翻倍、幻觉邮件识别从 1 次飙升至 876 次，同时实现 10 倍提速与 40 倍降本。
+
+本期参考视频来源：
+- Autocomplete for Actions: System One from the UI to the DB — Scott Roberts, Workday (AI Engineer): https://www.youtube.com/watch?v=5hhlNHRVxB4
+- Your LLM Judge Is Hallucinating Too — Brian Kennedy, ZoomInfo (AI Engineer): https://www.youtube.com/watch?v=DQwcuXgAIA0
+
+Sources:
+- Autocomplete for Actions: System One from the UI to the DB — Scott Roberts, Workday (AI Engineer): https://www.youtube.com/watch?v=5hhlNHRVxB4
+- Your LLM Judge Is Hallucinating Too — Brian Kennedy, ZoomInfo (AI Engineer): https://www.youtube.com/watch?v=DQwcuXgAIA0</description>
+      <itunes:summary>本期节目继续追踪 AI 工程架构向“系统一快思考决策模型”演进的一线实践，深度拆解来自 AI Engineer 大会的两场重磅企业级分享：首先看人力与财务软件巨头 Workday 的 Scott Roberts 如何利用毫秒级决策模型打通从前端 UI 到后端数据库的全链路——在前端将传统的文字联想升级为“动作自动补全”，边打字边以每百万次约 20 美元的超低成本动态渲染交互卡片，达成 96% 的意图分流准确率；在后端直接用 DuckDB 加自定义 SQL 函数替代繁琐的向量数据库与重排流水线，2.3 秒横扫 117 份简历并识破关键词陷阱。随后看商业智能平台 ZoomInfo 的 Brian Kennedy 如何揭开“大模型当裁判（LLM-as-a-Judge）”的幻觉黑洞——当线上智能体捏造邮件发送记录而通用裁判准确率仅有 65%、漏放超四分之一错误步骤时，团队如何对照工具调用回执拆解出 7 道是非题，在 3.7 万次影子测试中将故障拦截率翻倍、幻觉邮件识别从 1 次飙升至 876 次，同时实现 10 倍提速与 40 倍降本。
+
+本期参考视频来源：
+- Autocomplete for Actions: System One from the UI to the DB — Scott Roberts, Workday (AI Engineer): https://www.youtube.com/watch?v=5hhlNHRVxB4
+- Your LLM Judge Is Hallucinating Too — Brian Kennedy, ZoomInfo (AI Engineer): https://www.youtube.com/watch?v=DQwcuXgAIA0
+
+Sources:
+- Autocomplete for Actions: System One from the UI to the DB — Scott Roberts, Workday (AI Engineer): https://www.youtube.com/watch?v=5hhlNHRVxB4
+- Your LLM Judge Is Hallucinating Too — Brian Kennedy, ZoomInfo (AI Engineer): https://www.youtube.com/watch?v=DQwcuXgAIA0</itunes:summary>
+      <itunes:author>AI Podcast Digest</itunes:author>
+      <itunes:duration>00:13:58</itunes:duration>
+      <itunes:explicit>no</itunes:explicit>
+      <enclosure url="https://waashen.github.io/yt-podcast/episodes/digest_20261129_100136_ff9a0d.mp3" length="5026464" type="audio/mpeg" />
+    </item>
     <item>
       <title>别再用大模型算是非题：Glean与Cloudflare押注的AI快思考决策模型革命</title>
       <guid isPermaLink="false">yt-podcast-digest_20261128_060615_3b56f7</guid>
