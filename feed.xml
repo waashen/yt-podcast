@@ -1,0 +1,179 @@
+<?xml version='1.0' encoding='utf-8'?>
+<rss xmlns:atom="http://www.w3.org/2005/Atom" xmlns:itunes="http://www.itunes.com/dtds/podcast-1.0.dtd" version="2.0">
+  <channel>
+    <title>每日科技精选播客</title>
+    <link>https://waashen.github.io/yt-podcast/</link>
+    <description>自动追踪关注的 YouTube 频道与技术兴趣主题，提炼核心洞察并翻译生成约 15 分钟的中文音频播客。</description>
+    <language>zh-cn</language>
+    <generator>yt-podcast</generator>
+    <lastBuildDate>Sun, 29 Nov 2026 10:01:36 +0000</lastBuildDate>
+    <atom:link href="https://waashen.github.io/yt-podcast/feed.xml" rel="self" type="application/rss+xml" />
+    <itunes:subtitle>YouTube 频道与前沿技术自动摘要（中文版）</itunes:subtitle>
+    <itunes:author>AI Podcast Digest</itunes:author>
+    <itunes:summary>自动追踪关注的 YouTube 频道与技术兴趣主题，提炼核心洞察并翻译生成约 15 分钟的中文音频播客。</itunes:summary>
+    <itunes:explicit>no</itunes:explicit>
+    <itunes:category text="Technology" />
+    <itunes:owner>
+      <itunes:name>AI Podcast Digest</itunes:name>
+      <itunes:email>podcast@example.com</itunes:email>
+    </itunes:owner>
+    <item>
+      <title>从动作自动补全到揪出大模型裁判幻觉：Workday与ZoomInfo的系统一实战</title>
+      <guid isPermaLink="false">yt-podcast-digest_20261129_100136_ff9a0d</guid>
+      <pubDate>Sun, 29 Nov 2026 10:01:36 +0000</pubDate>
+      <description>本期节目继续追踪 AI 工程架构向“系统一快思考决策模型”演进的一线实践，深度拆解来自 AI Engineer 大会的两场重磅企业级分享：首先看人力与财务软件巨头 Workday 的 Scott Roberts 如何利用毫秒级决策模型打通从前端 UI 到后端数据库的全链路——在前端将传统的文字联想升级为“动作自动补全”，边打字边以每百万次约 20 美元的超低成本动态渲染交互卡片，达成 96% 的意图分流准确率；在后端直接用 DuckDB 加自定义 SQL 函数替代繁琐的向量数据库与重排流水线，2.3 秒横扫 117 份简历并识破关键词陷阱。随后看商业智能平台 ZoomInfo 的 Brian Kennedy 如何揭开“大模型当裁判（LLM-as-a-Judge）”的幻觉黑洞——当线上智能体捏造邮件发送记录而通用裁判准确率仅有 65%、漏放超四分之一错误步骤时，团队如何对照工具调用回执拆解出 7 道是非题，在 3.7 万次影子测试中将故障拦截率翻倍、幻觉邮件识别从 1 次飙升至 876 次，同时实现 10 倍提速与 40 倍降本。
+
+本期参考视频来源：
+- Autocomplete for Actions: System One from the UI to the DB — Scott Roberts, Workday (AI Engineer): https://www.youtube.com/watch?v=5hhlNHRVxB4
+- Your LLM Judge Is Hallucinating Too — Brian Kennedy, ZoomInfo (AI Engineer): https://www.youtube.com/watch?v=DQwcuXgAIA0
+
+Sources:
+- Autocomplete for Actions: System One from the UI to the DB — Scott Roberts, Workday (AI Engineer): https://www.youtube.com/watch?v=5hhlNHRVxB4
+- Your LLM Judge Is Hallucinating Too — Brian Kennedy, ZoomInfo (AI Engineer): https://www.youtube.com/watch?v=DQwcuXgAIA0</description>
+      <itunes:summary>本期节目继续追踪 AI 工程架构向“系统一快思考决策模型”演进的一线实践，深度拆解来自 AI Engineer 大会的两场重磅企业级分享：首先看人力与财务软件巨头 Workday 的 Scott Roberts 如何利用毫秒级决策模型打通从前端 UI 到后端数据库的全链路——在前端将传统的文字联想升级为“动作自动补全”，边打字边以每百万次约 20 美元的超低成本动态渲染交互卡片，达成 96% 的意图分流准确率；在后端直接用 DuckDB 加自定义 SQL 函数替代繁琐的向量数据库与重排流水线，2.3 秒横扫 117 份简历并识破关键词陷阱。随后看商业智能平台 ZoomInfo 的 Brian Kennedy 如何揭开“大模型当裁判（LLM-as-a-Judge）”的幻觉黑洞——当线上智能体捏造邮件发送记录而通用裁判准确率仅有 65%、漏放超四分之一错误步骤时，团队如何对照工具调用回执拆解出 7 道是非题，在 3.7 万次影子测试中将故障拦截率翻倍、幻觉邮件识别从 1 次飙升至 876 次，同时实现 10 倍提速与 40 倍降本。
+
+本期参考视频来源：
+- Autocomplete for Actions: System One from the UI to the DB — Scott Roberts, Workday (AI Engineer): https://www.youtube.com/watch?v=5hhlNHRVxB4
+- Your LLM Judge Is Hallucinating Too — Brian Kennedy, ZoomInfo (AI Engineer): https://www.youtube.com/watch?v=DQwcuXgAIA0
+
+Sources:
+- Autocomplete for Actions: System One from the UI to the DB — Scott Roberts, Workday (AI Engineer): https://www.youtube.com/watch?v=5hhlNHRVxB4
+- Your LLM Judge Is Hallucinating Too — Brian Kennedy, ZoomInfo (AI Engineer): https://www.youtube.com/watch?v=DQwcuXgAIA0</itunes:summary>
+      <itunes:author>AI Podcast Digest</itunes:author>
+      <itunes:duration>00:13:58</itunes:duration>
+      <itunes:explicit>no</itunes:explicit>
+      <enclosure url="https://waashen.github.io/yt-podcast/episodes/digest_20261129_100136_ff9a0d.mp3" length="5026464" type="audio/mpeg" />
+    </item>
+    <item>
+      <title>别再用大模型算是非题：Glean与Cloudflare押注的AI快思考决策模型革命</title>
+      <guid isPermaLink="false">yt-podcast-digest_20261128_060615_3b56f7</guid>
+      <pubDate>Sat, 28 Nov 2026 06:06:15 +0000</pubDate>
+      <description>本期节目聚焦 AI 工程架构正在发生的一场关键范式转移：从“万物皆用生成式大模型”走向“系统一快思考决策模型”与“系统二慢思考生成模型”的分工协同。我们深入解读来自 AI Engineer 大会的两场重磅一线分享：首先看企业级 AI 搜索与助手独角兽 Glean 如何用单次前向传播的结构化决策模型替代通用 LLM，在专家路由中实现 8 倍延迟下降、在跟进建议排序中达成 99.2% 准时率与零格式错误，并将安全筛查召回率从 31.5% 提升至 90.2%；随后看全球边缘云巨头 Cloudflare 如何回顾十六年基础设施演进，在“万事俱备只欠东风”的时刻跨界成为自研模型的 Neolab，在周末 48 小时内训练并开源边缘决策模型 Clef，打通全天候自主 Agent 的最后一公里。
+
+本期参考视频来源：
+- Stop Paying LLM Prices for Yes-or-No Answers — Chinmay Goyal, Glean (AI Engineer): https://www.youtube.com/watch?v=K5_ST-kMrvY
+- Why Cloudflare Became a Neolab — Michelle Chen, Cloudflare (AI Engineer): https://www.youtube.com/watch?v=cYcYfM9Mvwo
+
+Sources:
+- Stop Paying LLM Prices for Yes-or-No Answers — Chinmay Goyal, Glean (AI Engineer): https://www.youtube.com/watch?v=K5_ST-kMrvY
+- Why Cloudflare Became a Neolab — Michelle Chen, Cloudflare (AI Engineer): https://www.youtube.com/watch?v=cYcYfM9Mvwo</description>
+      <itunes:summary>本期节目聚焦 AI 工程架构正在发生的一场关键范式转移：从“万物皆用生成式大模型”走向“系统一快思考决策模型”与“系统二慢思考生成模型”的分工协同。我们深入解读来自 AI Engineer 大会的两场重磅一线分享：首先看企业级 AI 搜索与助手独角兽 Glean 如何用单次前向传播的结构化决策模型替代通用 LLM，在专家路由中实现 8 倍延迟下降、在跟进建议排序中达成 99.2% 准时率与零格式错误，并将安全筛查召回率从 31.5% 提升至 90.2%；随后看全球边缘云巨头 Cloudflare 如何回顾十六年基础设施演进，在“万事俱备只欠东风”的时刻跨界成为自研模型的 Neolab，在周末 48 小时内训练并开源边缘决策模型 Clef，打通全天候自主 Agent 的最后一公里。
+
+本期参考视频来源：
+- Stop Paying LLM Prices for Yes-or-No Answers — Chinmay Goyal, Glean (AI Engineer): https://www.youtube.com/watch?v=K5_ST-kMrvY
+- Why Cloudflare Became a Neolab — Michelle Chen, Cloudflare (AI Engineer): https://www.youtube.com/watch?v=cYcYfM9Mvwo
+
+Sources:
+- Stop Paying LLM Prices for Yes-or-No Answers — Chinmay Goyal, Glean (AI Engineer): https://www.youtube.com/watch?v=K5_ST-kMrvY
+- Why Cloudflare Became a Neolab — Michelle Chen, Cloudflare (AI Engineer): https://www.youtube.com/watch?v=cYcYfM9Mvwo</itunes:summary>
+      <itunes:author>AI Podcast Digest</itunes:author>
+      <itunes:duration>00:10:20</itunes:duration>
+      <itunes:explicit>no</itunes:explicit>
+      <enclosure url="https://waashen.github.io/yt-podcast/episodes/digest_20261128_060615_3b56f7.mp3" length="3719088" type="audio/mpeg" />
+    </item>
+    <item>
+      <title>当执行成本归零：AI时代的个人野心、审美词库与“棕地软件工厂”实战</title>
+      <guid isPermaLink="false">yt-podcast-digest_20261127_060702_cdf6f1</guid>
+      <pubDate>Fri, 27 Nov 2026 06:07:02 +0000</pubDate>
+      <description>当AI让写代码的执行成本趋近于零，工程师的核心价值究竟在哪里？我们又该如何正确搭建全自动的“软件工厂”？本期节目深度拆解来自 AI Engineer 大会的两场重磅演讲：OpenAI 开发者体验团队的 Jason Liu 探讨了在执行免费的时代，如何通过作品主导权、精准的审美语言与跨界好奇心对抗“AI垃圾内容”与替代焦虑；Diffusion 创始人兼 CEO Justin McCarthy 则犀利指出为何要停止盲目用流水线做从零到一的新产品探索，转而用一周时间搭建全天候自动运转的“棕地软件工厂”，持续守护存量系统的性能、成本与安全承诺。
+
+本期节目参考视频来源：
+- Execution Is Free. How Ambitious Are You? — Jason Liu, OpenAI (AI Engineer): https://www.youtube.com/watch?v=bFcob2p6u3A
+- Stop Building Software Factories — Justin McCarthy, Diffusion (AI Engineer): https://www.youtube.com/watch?v=1S4hx3wgvBE
+
+Sources:
+- Execution Is Free. How Ambitious Are You? — Jason Liu, OpenAI (AI Engineer): https://www.youtube.com/watch?v=bFcob2p6u3A
+- Stop Building Software Factories — Justin McCarthy, Diffusion (AI Engineer): https://www.youtube.com/watch?v=1S4hx3wgvBE</description>
+      <itunes:summary>当AI让写代码的执行成本趋近于零，工程师的核心价值究竟在哪里？我们又该如何正确搭建全自动的“软件工厂”？本期节目深度拆解来自 AI Engineer 大会的两场重磅演讲：OpenAI 开发者体验团队的 Jason Liu 探讨了在执行免费的时代，如何通过作品主导权、精准的审美语言与跨界好奇心对抗“AI垃圾内容”与替代焦虑；Diffusion 创始人兼 CEO Justin McCarthy 则犀利指出为何要停止盲目用流水线做从零到一的新产品探索，转而用一周时间搭建全天候自动运转的“棕地软件工厂”，持续守护存量系统的性能、成本与安全承诺。
+
+本期节目参考视频来源：
+- Execution Is Free. How Ambitious Are You? — Jason Liu, OpenAI (AI Engineer): https://www.youtube.com/watch?v=bFcob2p6u3A
+- Stop Building Software Factories — Justin McCarthy, Diffusion (AI Engineer): https://www.youtube.com/watch?v=1S4hx3wgvBE
+
+Sources:
+- Execution Is Free. How Ambitious Are You? — Jason Liu, OpenAI (AI Engineer): https://www.youtube.com/watch?v=bFcob2p6u3A
+- Stop Building Software Factories — Justin McCarthy, Diffusion (AI Engineer): https://www.youtube.com/watch?v=1S4hx3wgvBE</itunes:summary>
+      <itunes:author>AI Podcast Digest</itunes:author>
+      <itunes:duration>00:15:47</itunes:duration>
+      <itunes:explicit>no</itunes:explicit>
+      <enclosure url="https://waashen.github.io/yt-podcast/episodes/digest_20261127_060702_cdf6f1.mp3" length="5679216" type="audio/mpeg" />
+    </item>
+    <item>
+      <title>一千个 Claude 智能体如何证明费马大定理？从 21 人亿元公司到百万行编译器实战</title>
+      <guid isPermaLink="false">yt-podcast-digest_20261126_061719_fb67c6</guid>
+      <pubDate>Thu, 26 Nov 2026 06:17:19 +0000</pubDate>
+      <description>本期《每日科技精选播客》（2026年11月26日）精选来自 AI Engineer 频道（`@aiDotEngineer`）的三场重磅工程分享，直击大规模智能体协作与交付的前沿一线实践：
+- **Lance Martin (Anthropic)**：揭秘如何仅凭 Git 与 SQL 数据库两个极简原语、零领域定制脚手架，让 1 个主智能体带领 999 个工作智能体连续运行 30 小时完成费马大定理 Lean 形式化证明；并探讨智能体记忆（Memory）的“克尔凯郭尔悖论”与睡眠巩固机制。
+- **Quinn Slack (Amp)**：分享如何从 200 人的 Sourcegraph 拆分出仅 21 人的 Amp 团队并跑出上亿美元规模业务——砍掉 Jira 与传统工单流、用共享线程协作、用影子系统与逐帧视觉验证取代漫长审批，以及全闭环主动赔付的智能体客服体系。
+- **Jarred Sumner (Anthropic / Bun 作者)**：复盘如何在一个月内历经五次重写，由智能体编写数百万行代码为 Bun 打造 Ahead-of-Time（AOT）编译器，在保留原汁原味 TypeScript 测试集信任度的前提下，让 Claude Code 内存下降约 4 倍、启动提速约 2 倍。
+
+Sources:
+- 1,000 Claude Agents Formalized Fermat's Last Theorem — Lance Martin, Anthropic (AI Engineer): https://www.youtube.com/watch?v=wrfbI5eyLAI
+- How 21 People Built a $100M+ Agent Company — Quinn Slack, Amp (AI Engineer): https://www.youtube.com/watch?v=Xyb1Bn_L2U4
+- How to Ship Millions of Lines of Agent-Written Code — Jarred Sumner, Anthropic (AI Engineer): https://www.youtube.com/watch?v=TvsF67C2F54</description>
+      <itunes:summary>本期《每日科技精选播客》（2026年11月26日）精选来自 AI Engineer 频道（`@aiDotEngineer`）的三场重磅工程分享，直击大规模智能体协作与交付的前沿一线实践：
+- **Lance Martin (Anthropic)**：揭秘如何仅凭 Git 与 SQL 数据库两个极简原语、零领域定制脚手架，让 1 个主智能体带领 999 个工作智能体连续运行 30 小时完成费马大定理 Lean 形式化证明；并探讨智能体记忆（Memory）的“克尔凯郭尔悖论”与睡眠巩固机制。
+- **Quinn Slack (Amp)**：分享如何从 200 人的 Sourcegraph 拆分出仅 21 人的 Amp 团队并跑出上亿美元规模业务——砍掉 Jira 与传统工单流、用共享线程协作、用影子系统与逐帧视觉验证取代漫长审批，以及全闭环主动赔付的智能体客服体系。
+- **Jarred Sumner (Anthropic / Bun 作者)**：复盘如何在一个月内历经五次重写，由智能体编写数百万行代码为 Bun 打造 Ahead-of-Time（AOT）编译器，在保留原汁原味 TypeScript 测试集信任度的前提下，让 Claude Code 内存下降约 4 倍、启动提速约 2 倍。
+
+Sources:
+- 1,000 Claude Agents Formalized Fermat's Last Theorem — Lance Martin, Anthropic (AI Engineer): https://www.youtube.com/watch?v=wrfbI5eyLAI
+- How 21 People Built a $100M+ Agent Company — Quinn Slack, Amp (AI Engineer): https://www.youtube.com/watch?v=Xyb1Bn_L2U4
+- How to Ship Millions of Lines of Agent-Written Code — Jarred Sumner, Anthropic (AI Engineer): https://www.youtube.com/watch?v=TvsF67C2F54</itunes:summary>
+      <itunes:author>AI Podcast Digest</itunes:author>
+      <itunes:duration>00:13:21</itunes:duration>
+      <itunes:explicit>no</itunes:explicit>
+      <enclosure url="https://waashen.github.io/yt-podcast/episodes/digest_20261126_061719_fb67c6.mp3" length="4807152" type="audio/mpeg" />
+    </item>
+    <item>
+      <title>AI 时代怎么写代码、怎么学 AI？Matt Pocock、Pi 作者与 Tina Huang 的深度实战指南</title>
+      <guid isPermaLink="false">yt-podcast-digest_20261126_052414_5cce66</guid>
+      <pubDate>Thu, 26 Nov 2026 05:24:14 +0000</pubDate>
+      <description>本期《每日科技精选播客》（2026年11月26日）精选来自 Matt Pocock 与 Tina Huang 频道的三期长视频干货，串起“AI 编程工程实战—底层边界反思—个人学习路线”完整闭环：
+- 拆解 Matt Pocock 如何用 `grill-with-docs`、`glossary.md` 领域建模与 `retro` 回顾技能，从零交付一个两万多行代码的大型功能，核心秘诀在于先对齐“为什么”，再用人类语言锁定项目词汇表。
+- 复盘 Matt Pocock 与 Pi 编码智能体核心作者团队（Mario Zechner、Armin Ronacher、Graham）的深度圆桌：为什么智能体擅长“战术执行”却搞不定“战略架构”，警惕早期模型的“作弊式优化”与代码熵增（Homer Simpson 汽车效应），以及初级开发者真正该补的基本功。
+- 解读 Tina Huang 提出的 RPG 游戏化 AI 学习地图：先通过新手村“Starter Pack”（提示词、基础模型与通用工具）挑选适合自己预算与风格的路径，再迈向 Strategist、Alchemist、Crafter 等六大进阶职业分支。
+
+Sources:
+- Watch me ship a 21,000-line feature with mattpocock/skills (Matt Pocock): https://www.youtube.com/watch?v=jVBlkOF8sHk
+- LIVE: Writing code that doesn't suck with the creators of Pi (Matt Pocock): https://www.youtube.com/watch?v=ZBTegd8DUZM
+- Here's the AI Roadmap You Actually Need (Tina Huang): https://www.youtube.com/watch?v=mn0agTT8lG8</description>
+      <itunes:summary>本期《每日科技精选播客》（2026年11月26日）精选来自 Matt Pocock 与 Tina Huang 频道的三期长视频干货，串起“AI 编程工程实战—底层边界反思—个人学习路线”完整闭环：
+- 拆解 Matt Pocock 如何用 `grill-with-docs`、`glossary.md` 领域建模与 `retro` 回顾技能，从零交付一个两万多行代码的大型功能，核心秘诀在于先对齐“为什么”，再用人类语言锁定项目词汇表。
+- 复盘 Matt Pocock 与 Pi 编码智能体核心作者团队（Mario Zechner、Armin Ronacher、Graham）的深度圆桌：为什么智能体擅长“战术执行”却搞不定“战略架构”，警惕早期模型的“作弊式优化”与代码熵增（Homer Simpson 汽车效应），以及初级开发者真正该补的基本功。
+- 解读 Tina Huang 提出的 RPG 游戏化 AI 学习地图：先通过新手村“Starter Pack”（提示词、基础模型与通用工具）挑选适合自己预算与风格的路径，再迈向 Strategist、Alchemist、Crafter 等六大进阶职业分支。
+
+Sources:
+- Watch me ship a 21,000-line feature with mattpocock/skills (Matt Pocock): https://www.youtube.com/watch?v=jVBlkOF8sHk
+- LIVE: Writing code that doesn't suck with the creators of Pi (Matt Pocock): https://www.youtube.com/watch?v=ZBTegd8DUZM
+- Here's the AI Roadmap You Actually Need (Tina Huang): https://www.youtube.com/watch?v=mn0agTT8lG8</itunes:summary>
+      <itunes:author>AI Podcast Digest</itunes:author>
+      <itunes:duration>00:13:54</itunes:duration>
+      <itunes:explicit>no</itunes:explicit>
+      <enclosure url="https://waashen.github.io/yt-podcast/episodes/digest_20261126_052414_5cce66.mp3" length="5001120" type="audio/mpeg" />
+    </item>
+    <item>
+      <title>服务器安全惊魂夜：从十年 NGINX 漏洞到斯坦福自我进化 AI 智能体实战</title>
+      <guid isPermaLink="false">yt-podcast-digest_20261123_062958_40c732</guid>
+      <pubDate>Mon, 23 Nov 2026 06:29:58 +0000</pubDate>
+      <description>本期《每日科技精选播客》（2026年11月23日）围绕全网基础设施安全漏洞与 AI 智能体自我进化架构展开深度解读：
+- 剖析最近爆发的三起高危安全事件：Optimizely CDN 脚本投毒供应链攻击、Java 17+ AVX-512 Base64 解码缓冲区溢出漏洞（Java for Shell），以及潜伏十余年的 NGINX HTTP/2 流控整数下溢远程代码执行漏洞。
+- 拆解斯坦福课程中的“自我进化 AI 智能体”三步工程范式：生成器（Generator）、独立只读验证器与标准答案集（Verifier + answer_key），以及分离修改与评估的教练智能体（Coach），探讨如何在不重训权重的前提下持续提升智能体输出质量。
+
+Sources:
+- If you’ve deployed anything since 2015, I have bad news... (Fireship): https://www.youtube.com/watch?v=rMaMe32qQkA
+- How To Build Self-Improving AI Agents with Claude (Stanford's Method) (Austin Marchese): https://www.youtube.com/watch?v=UUg5oij7ptw</description>
+      <itunes:summary>本期《每日科技精选播客》（2026年11月23日）围绕全网基础设施安全漏洞与 AI 智能体自我进化架构展开深度解读：
+- 剖析最近爆发的三起高危安全事件：Optimizely CDN 脚本投毒供应链攻击、Java 17+ AVX-512 Base64 解码缓冲区溢出漏洞（Java for Shell），以及潜伏十余年的 NGINX HTTP/2 流控整数下溢远程代码执行漏洞。
+- 拆解斯坦福课程中的“自我进化 AI 智能体”三步工程范式：生成器（Generator）、独立只读验证器与标准答案集（Verifier + answer_key），以及分离修改与评估的教练智能体（Coach），探讨如何在不重训权重的前提下持续提升智能体输出质量。
+
+Sources:
+- If you’ve deployed anything since 2015, I have bad news... (Fireship): https://www.youtube.com/watch?v=rMaMe32qQkA
+- How To Build Self-Improving AI Agents with Claude (Stanford's Method) (Austin Marchese): https://www.youtube.com/watch?v=UUg5oij7ptw</itunes:summary>
+      <itunes:author>AI Podcast Digest</itunes:author>
+      <itunes:duration>00:17:28</itunes:duration>
+      <itunes:explicit>no</itunes:explicit>
+      <enclosure url="https://waashen.github.io/yt-podcast/episodes/digest_20261123_062958_40c732.mp3" length="6285312" type="audio/mpeg" />
+    </item>
+  </channel>
+</rss>
