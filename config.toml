@@ -50,7 +50,7 @@ backend = "github_pages"
 output_dir = "docs"
 auto_push = true
 git_remote = "origin"
-git_branch = "main"
+git_branch = "gh-pages"
 
 [paths]
 state_db = "data/state.db"

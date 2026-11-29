@@ -97,7 +97,7 @@ backend = "local"
 output_dir = "docs"
 auto_push = false
 git_remote = "origin"
-git_branch = "main"
+git_branch = "gh-pages"
 
 [paths]
 state_db = "data/state.db"

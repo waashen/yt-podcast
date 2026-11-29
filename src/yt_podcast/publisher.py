@@ -100,10 +100,12 @@ class GitHubPagesPublisher(LocalPublisher):
         self.git_remote = git_remote
         self.git_branch = git_branch
 
-    def _run_git(self, *args: str) -> subprocess.CompletedProcess[str]:
+    def _run_git(
+        self, *args: str, cwd: Path | None = None
+    ) -> subprocess.CompletedProcess[str]:
         return subprocess.run(
             ["git", *args],
-            cwd=str(self.repo_root),
+            cwd=str(cwd or self.repo_root),
             check=True,
             capture_output=True,
             text=True,
@@ -118,21 +120,30 @@ class GitHubPagesPublisher(LocalPublisher):
         commit_message: str,
     ) -> PublishResult:
         self._write_files(mp3_path, audio_filename, feed_xml, index_html)
+        (self.output_dir / ".nojekyll").touch()
 
-        self._run_git("add", str(self.output_dir))
+        is_worktree = (self.output_dir / ".git").exists()
+        git_cwd = self.output_dir if is_worktree else self.repo_root
+
+        if is_worktree:
+            self._run_git("add", "-A", ".", cwd=git_cwd)
+        else:
+            self._run_git("add", str(self.output_dir), cwd=git_cwd)
+
         diff = subprocess.run(
             ["git", "diff", "--cached", "--quiet"],
-            cwd=str(self.repo_root),
+            cwd=str(git_cwd),
             check=False,
         )
         if diff.returncode != 0:
-            self._run_git("commit", "-m", commit_message)
+            self._run_git("commit", "-m", commit_message, cwd=git_cwd)
             status_note = f"Committed to git ({self.output_dir})"
         else:
             status_note = "No git changes to commit"
 
         if self.auto_push:
-            self._run_git("push", self.git_remote, self.git_branch)
+            push_ref = f"HEAD:{self.git_branch}" if is_worktree else self.git_branch
+            self._run_git("push", self.git_remote, push_ref, cwd=git_cwd)
             status_note += f" and pushed to {self.git_remote}/{self.git_branch}"
 
         audio_url = self.audio_url_for(audio_filename) if audio_filename else ""

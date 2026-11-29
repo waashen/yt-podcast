@@ -17,5 +17,8 @@ logs/
 *.db
 *.db-journal
 
+# Published podcast site (mounted as gh-pages git worktree)
+docs/
+
 # macOS
 .DS_Store

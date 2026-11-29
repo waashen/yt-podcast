@@ -86,8 +86,16 @@ yt-podcast rebuild-feed
 ### Option A: GitHub Pages (Free, zero extra accounts)
 
 1. Push this repo to GitHub.
-2. In your GitHub repository **Settings → Pages**, set Source to **Deploy from a branch**, branch `main`, folder `/docs`.
-3. Update `config.toml`:
+2. Mount an orphan `gh-pages` branch as a git worktree at `docs/` (so daily MP3 episodes never clutter `main` code commits):
+   ```bash
+   EMPTY_TREE=$(git hash-object -t tree /dev/null)
+   INIT_COMMIT=$(git commit-tree "$EMPTY_TREE" -m "Initialize gh-pages branch")
+   git branch gh-pages "$INIT_COMMIT"
+   git worktree add docs gh-pages
+   git push -u origin gh-pages
+   ```
+3. In your GitHub repository **Settings → Pages**, set Source to **Deploy from a branch**, branch `gh-pages`, folder `/ (root)`.
+4. Update `config.toml`:
    ```toml
    [podcast]
    base_url = "https://<your-username>.github.io/<your-repo>"
@@ -96,8 +104,9 @@ yt-podcast rebuild-feed
    backend = "github_pages"
    output_dir = "docs"
    auto_push = true
+   git_branch = "gh-pages"
    ```
-4. Subscribe in **Apple Podcasts**, **Overcast**, **Pocket Casts**, or **Castro** using:
+5. Subscribe in **Apple Podcasts**, **Overcast**, **Pocket Casts**, or **Castro** using:
    `https://<your-username>.github.io/<your-repo>/feed.xml`
 
 ### Option B: Cloudflare R2 / S3-Compatible Storage
