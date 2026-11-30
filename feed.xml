@@ -6,7 +6,7 @@
     <description>自动追踪关注的 YouTube 频道与技术兴趣主题，提炼核心洞察并翻译生成约 15 分钟的中文音频播客。</description>
     <language>zh-cn</language>
     <generator>yt-podcast</generator>
-    <lastBuildDate>Sun, 29 Nov 2026 10:01:36 +0000</lastBuildDate>
+    <lastBuildDate>Mon, 30 Nov 2026 06:07:27 +0000</lastBuildDate>
     <atom:link href="https://waashen.github.io/yt-podcast/feed.xml" rel="self" type="application/rss+xml" />
     <itunes:subtitle>YouTube 频道与前沿技术自动摘要（中文版）</itunes:subtitle>
     <itunes:author>AI Podcast Digest</itunes:author>
@@ -17,6 +17,37 @@
       <itunes:name>AI Podcast Digest</itunes:name>
       <itunes:email>podcast@example.com</itunes:email>
     </itunes:owner>
+    <item>
+      <title>AI编程狂飙背后：四千名开发者的精力透支、神经符号护栏与两秒云数据库</title>
+      <guid isPermaLink="false">yt-podcast-digest_20261130_060727_499528</guid>
+      <pubDate>Mon, 30 Nov 2026 06:07:27 +0000</pubDate>
+      <description>本期节目聚焦智能体工程时代的“速度、秩序与人的边界”。我们首先深入解读知名开发播客 Syntax 联合主持人 Scott Tolinski 基于四千多名开发者调研揭开的 AI 编程心理与生理代价；接着跟随加州大学伯克利分校学者 Frank Coyle 拆解智能体循环的底层机制，看神经符号 AI、钩子机制与本体论如何为概率大模型装上确定性护栏；最后结合 Google Cloud 最新推出的 AlloyDB Express 与 Antigravity MCP 工作流，看云数据库如何在不到两秒内完成集群部署与初始化，并探讨当基础设施迈入秒级响应时代，工程师该如何守住系统可靠性与自身精力边界。
+
+本期精选视频来源：
+- The True Cost of AI Coding — Scott Tolinski, Syntax (AI Engineer): https://www.youtube.com/watch?v=6zJIyE-Wy_8
+- Ontologies as Guardrails for Agents — Frank Coyle, UC Berkeley (AI Engineer): https://www.youtube.com/watch?v=438fSpJ-FjE
+- AlloyDB Express is here: Deploy PostgreSQL in seconds (Google Cloud Tech): https://www.youtube.com/watch?v=g6NOVhxWGGk
+
+Sources:
+- The True Cost of AI Coding — Scott Tolinski, Syntax (AI Engineer): https://www.youtube.com/watch?v=6zJIyE-Wy_8
+- Ontologies as Guardrails for Agents — Frank Coyle, UC Berkeley (AI Engineer): https://www.youtube.com/watch?v=438fSpJ-FjE
+- AlloyDB Express is here: Deploy PostgreSQL in seconds (Google Cloud Tech): https://www.youtube.com/watch?v=g6NOVhxWGGk</description>
+      <itunes:summary>本期节目聚焦智能体工程时代的“速度、秩序与人的边界”。我们首先深入解读知名开发播客 Syntax 联合主持人 Scott Tolinski 基于四千多名开发者调研揭开的 AI 编程心理与生理代价；接着跟随加州大学伯克利分校学者 Frank Coyle 拆解智能体循环的底层机制，看神经符号 AI、钩子机制与本体论如何为概率大模型装上确定性护栏；最后结合 Google Cloud 最新推出的 AlloyDB Express 与 Antigravity MCP 工作流，看云数据库如何在不到两秒内完成集群部署与初始化，并探讨当基础设施迈入秒级响应时代，工程师该如何守住系统可靠性与自身精力边界。
+
+本期精选视频来源：
+- The True Cost of AI Coding — Scott Tolinski, Syntax (AI Engineer): https://www.youtube.com/watch?v=6zJIyE-Wy_8
+- Ontologies as Guardrails for Agents — Frank Coyle, UC Berkeley (AI Engineer): https://www.youtube.com/watch?v=438fSpJ-FjE
+- AlloyDB Express is here: Deploy PostgreSQL in seconds (Google Cloud Tech): https://www.youtube.com/watch?v=g6NOVhxWGGk
+
+Sources:
+- The True Cost of AI Coding — Scott Tolinski, Syntax (AI Engineer): https://www.youtube.com/watch?v=6zJIyE-Wy_8
+- Ontologies as Guardrails for Agents — Frank Coyle, UC Berkeley (AI Engineer): https://www.youtube.com/watch?v=438fSpJ-FjE
+- AlloyDB Express is here: Deploy PostgreSQL in seconds (Google Cloud Tech): https://www.youtube.com/watch?v=g6NOVhxWGGk</itunes:summary>
+      <itunes:author>AI Podcast Digest</itunes:author>
+      <itunes:duration>00:10:48</itunes:duration>
+      <itunes:explicit>no</itunes:explicit>
+      <enclosure url="https://waashen.github.io/yt-podcast/episodes/digest_20261130_060727_499528.mp3" length="3888144" type="audio/mpeg" />
+    </item>
     <item>
       <title>从动作自动补全到揪出大模型裁判幻觉：Workday与ZoomInfo的系统一实战</title>
       <guid isPermaLink="false">yt-podcast-digest_20261129_100136_ff9a0d</guid>
