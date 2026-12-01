@@ -6,7 +6,7 @@
     <description>自动追踪关注的 YouTube 频道与技术兴趣主题，提炼核心洞察并翻译生成约 15 分钟的中文音频播客。</description>
     <language>zh-cn</language>
     <generator>yt-podcast</generator>
-    <lastBuildDate>Mon, 30 Nov 2026 06:07:27 +0000</lastBuildDate>
+    <lastBuildDate>Tue, 01 Dec 2026 09:31:37 +0000</lastBuildDate>
     <atom:link href="https://waashen.github.io/yt-podcast/feed.xml" rel="self" type="application/rss+xml" />
     <itunes:subtitle>YouTube 频道与前沿技术自动摘要（中文版）</itunes:subtitle>
     <itunes:author>AI Podcast Digest</itunes:author>
@@ -17,6 +17,37 @@
       <itunes:name>AI Podcast Digest</itunes:name>
       <itunes:email>podcast@example.com</itunes:email>
     </itunes:owner>
+    <item>
+      <title>超越MCP的智能体工程实战：Netflix万名员工治理踩坑、Looker语义层接入Gemini与主动式Agent架构</title>
+      <guid isPermaLink="false">yt-podcast-digest_20261201_093137_05cf64</guid>
+      <pubDate>Tue, 01 Dec 2026 09:31:37 +0000</pubDate>
+      <description>本期节目聚焦 2026 年底 AI 智能体（Agent）从“能连上工具”走向“真正可靠好用”的三大核心工程命题：首先深入拆解 Netflix 在面向一万多名员工推广内部智能体套件时的真实踩坑经验，看为什么打通 MCP 连接只是冰山一角，数据语义冲突与权限归属才是真正的深水区；接着结合 Google Cloud 最新发布的 Looker 对话式分析接入企业版 Gemini 实战指南，看企业如何利用语义层、验证查询与三把权限钥匙守住数据治理底线；最后跟随 LangChain 工程师的视角，探讨个人与工作智能体从“被动响应”迈向“主动式工程”的架构演进，拆解异步目标管理、人类注意力保护、三层记忆构建以及智能体的“做梦”蒸馏机制。
+
+本期精选视频来源：
+- Publish Looker Conversational Analytics to Gemini for Enterprise (Google Cloud Tech): https://www.youtube.com/watch?v=BMyE5ottYNY
+- Scaling Enterprise AI: Platform Challenges Beyond MCP — Utkarsh Shrivastava, Netflix (AI Engineer): https://www.youtube.com/watch?v=CPFzXqnxIfk
+- Proactive Agent Engineering — Sydney Runkle, LangChain (AI Engineer): https://www.youtube.com/watch?v=cjiIvQqN5eI
+
+Sources:
+- Publish Looker Conversational Analytics to Gemini for Enterprise (Google Cloud Tech): https://www.youtube.com/watch?v=BMyE5ottYNY
+- Scaling Enterprise AI: Platform Challenges Beyond MCP — Utkarsh Shrivastava, Netflix (AI Engineer): https://www.youtube.com/watch?v=CPFzXqnxIfk
+- Proactive Agent Engineering — Sydney Runkle, LangChain (AI Engineer): https://www.youtube.com/watch?v=cjiIvQqN5eI</description>
+      <itunes:summary>本期节目聚焦 2026 年底 AI 智能体（Agent）从“能连上工具”走向“真正可靠好用”的三大核心工程命题：首先深入拆解 Netflix 在面向一万多名员工推广内部智能体套件时的真实踩坑经验，看为什么打通 MCP 连接只是冰山一角，数据语义冲突与权限归属才是真正的深水区；接着结合 Google Cloud 最新发布的 Looker 对话式分析接入企业版 Gemini 实战指南，看企业如何利用语义层、验证查询与三把权限钥匙守住数据治理底线；最后跟随 LangChain 工程师的视角，探讨个人与工作智能体从“被动响应”迈向“主动式工程”的架构演进，拆解异步目标管理、人类注意力保护、三层记忆构建以及智能体的“做梦”蒸馏机制。
+
+本期精选视频来源：
+- Publish Looker Conversational Analytics to Gemini for Enterprise (Google Cloud Tech): https://www.youtube.com/watch?v=BMyE5ottYNY
+- Scaling Enterprise AI: Platform Challenges Beyond MCP — Utkarsh Shrivastava, Netflix (AI Engineer): https://www.youtube.com/watch?v=CPFzXqnxIfk
+- Proactive Agent Engineering — Sydney Runkle, LangChain (AI Engineer): https://www.youtube.com/watch?v=cjiIvQqN5eI
+
+Sources:
+- Publish Looker Conversational Analytics to Gemini for Enterprise (Google Cloud Tech): https://www.youtube.com/watch?v=BMyE5ottYNY
+- Scaling Enterprise AI: Platform Challenges Beyond MCP — Utkarsh Shrivastava, Netflix (AI Engineer): https://www.youtube.com/watch?v=CPFzXqnxIfk
+- Proactive Agent Engineering — Sydney Runkle, LangChain (AI Engineer): https://www.youtube.com/watch?v=cjiIvQqN5eI</itunes:summary>
+      <itunes:author>AI Podcast Digest</itunes:author>
+      <itunes:duration>00:12:12</itunes:duration>
+      <itunes:explicit>no</itunes:explicit>
+      <enclosure url="https://waashen.github.io/yt-podcast/episodes/digest_20261201_093137_05cf64.mp3" length="4389264" type="audio/mpeg" />
+    </item>
     <item>
       <title>AI编程狂飙背后：四千名开发者的精力透支、神经符号护栏与两秒云数据库</title>
       <guid isPermaLink="false">yt-podcast-digest_20261130_060727_499528</guid>
