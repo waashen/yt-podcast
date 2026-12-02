@@ -6,7 +6,7 @@
     <description>自动追踪关注的 YouTube 频道与技术兴趣主题，提炼核心洞察并翻译生成约 15 分钟的中文音频播客。</description>
     <language>zh-cn</language>
     <generator>yt-podcast</generator>
-    <lastBuildDate>Tue, 01 Dec 2026 09:31:37 +0000</lastBuildDate>
+    <lastBuildDate>Wed, 02 Dec 2026 06:05:47 +0000</lastBuildDate>
     <atom:link href="https://waashen.github.io/yt-podcast/feed.xml" rel="self" type="application/rss+xml" />
     <itunes:subtitle>YouTube 频道与前沿技术自动摘要（中文版）</itunes:subtitle>
     <itunes:author>AI Podcast Digest</itunes:author>
@@ -17,6 +17,37 @@
       <itunes:name>AI Podcast Digest</itunes:name>
       <itunes:email>podcast@example.com</itunes:email>
     </itunes:owner>
+    <item>
+      <title>打造生产级AI智能体底座：Monaco垂直GTM实战、Fivetran数仓上下文革新与CodeMender安全编码闭环</title>
+      <guid isPermaLink="false">yt-podcast-digest_20261202_060547_bb3c48</guid>
+      <pubDate>Wed, 02 Dec 2026 06:05:47 +0000</pubDate>
+      <description>进入 2026 年 12 月，当大模型与编程智能体让软件开发本身日趋商品化，真正决定企业 AI 成败的关键，已经转移到了智能体外围的运行底座（Harness）、数据上下文供给与自动化安全护栏。本期节目串联最新发布的三大技术实战分享：首先跟随 AI 原生营收平台 Monaco 的 AI 负责人 Mihail Eric，拆解如何将顶级销售团队的知识、判断力与流程沉淀进五层垂直智能体架构；接着听 Fivetran CEO George Fraser 犀利剖析为什么“传统 BI 已死”、为什么切忌用“MCP 蜘蛛网”直连混乱的业务系统，以及如何用现代数仓加极简的库内 `agents.root` 表为智能体提供高质量上下文；最后结合 Google Cloud Tech 的 CodeMender 终章实战，看如何通过本地钩子极速修复、隔离沙箱漏洞可达性验证与 CI/CD 协同，为编程智能体筑起零摩擦的安全交付闭环。
+
+本期精选视频来源：
+- Building World-Class GTM into an Agent — Mihail Eric, Monaco (AI Engineer): https://www.youtube.com/watch?v=TI9MiZJnFSg
+- The New Job of the Data Team Is Providing Context to AI — George Fraser, Fivetran (AI Engineer): https://www.youtube.com/watch?v=sMkeP2FQWbc
+- Build an automated secure coding loop with CodeMender (Google Cloud Tech): https://www.youtube.com/watch?v=yWZFXxyJ8NI
+
+Sources:
+- Building World-Class GTM into an Agent — Mihail Eric, Monaco (AI Engineer): https://www.youtube.com/watch?v=TI9MiZJnFSg
+- Build an automated secure coding loop with CodeMender (Google Cloud Tech): https://www.youtube.com/watch?v=yWZFXxyJ8NI
+- The New Job of the Data Team Is Providing Context to AI — George Fraser, Fivetran (AI Engineer): https://www.youtube.com/watch?v=sMkeP2FQWbc</description>
+      <itunes:summary>进入 2026 年 12 月，当大模型与编程智能体让软件开发本身日趋商品化，真正决定企业 AI 成败的关键，已经转移到了智能体外围的运行底座（Harness）、数据上下文供给与自动化安全护栏。本期节目串联最新发布的三大技术实战分享：首先跟随 AI 原生营收平台 Monaco 的 AI 负责人 Mihail Eric，拆解如何将顶级销售团队的知识、判断力与流程沉淀进五层垂直智能体架构；接着听 Fivetran CEO George Fraser 犀利剖析为什么“传统 BI 已死”、为什么切忌用“MCP 蜘蛛网”直连混乱的业务系统，以及如何用现代数仓加极简的库内 `agents.root` 表为智能体提供高质量上下文；最后结合 Google Cloud Tech 的 CodeMender 终章实战，看如何通过本地钩子极速修复、隔离沙箱漏洞可达性验证与 CI/CD 协同，为编程智能体筑起零摩擦的安全交付闭环。
+
+本期精选视频来源：
+- Building World-Class GTM into an Agent — Mihail Eric, Monaco (AI Engineer): https://www.youtube.com/watch?v=TI9MiZJnFSg
+- The New Job of the Data Team Is Providing Context to AI — George Fraser, Fivetran (AI Engineer): https://www.youtube.com/watch?v=sMkeP2FQWbc
+- Build an automated secure coding loop with CodeMender (Google Cloud Tech): https://www.youtube.com/watch?v=yWZFXxyJ8NI
+
+Sources:
+- Building World-Class GTM into an Agent — Mihail Eric, Monaco (AI Engineer): https://www.youtube.com/watch?v=TI9MiZJnFSg
+- Build an automated secure coding loop with CodeMender (Google Cloud Tech): https://www.youtube.com/watch?v=yWZFXxyJ8NI
+- The New Job of the Data Team Is Providing Context to AI — George Fraser, Fivetran (AI Engineer): https://www.youtube.com/watch?v=sMkeP2FQWbc</itunes:summary>
+      <itunes:author>AI Podcast Digest</itunes:author>
+      <itunes:duration>00:12:31</itunes:duration>
+      <itunes:explicit>no</itunes:explicit>
+      <enclosure url="https://waashen.github.io/yt-podcast/episodes/digest_20261202_060547_bb3c48.mp3" length="4505472" type="audio/mpeg" />
+    </item>
     <item>
       <title>超越MCP的智能体工程实战：Netflix万名员工治理踩坑、Looker语义层接入Gemini与主动式Agent架构</title>
       <guid isPermaLink="false">yt-podcast-digest_20261201_093137_05cf64</guid>
