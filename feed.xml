@@ -6,7 +6,7 @@
     <description>自动追踪关注的 YouTube 频道与技术兴趣主题，提炼核心洞察并翻译生成约 15 分钟的中文音频播客。</description>
     <language>zh-cn</language>
     <generator>yt-podcast</generator>
-    <lastBuildDate>Wed, 02 Dec 2026 06:05:47 +0000</lastBuildDate>
+    <lastBuildDate>Thu, 03 Dec 2026 06:09:48 +0000</lastBuildDate>
     <atom:link href="https://waashen.github.io/yt-podcast/feed.xml" rel="self" type="application/rss+xml" />
     <itunes:subtitle>YouTube 频道与前沿技术自动摘要（中文版）</itunes:subtitle>
     <itunes:author>AI Podcast Digest</itunes:author>
@@ -17,6 +17,37 @@
       <itunes:name>AI Podcast Digest</itunes:name>
       <itunes:email>podcast@example.com</itunes:email>
     </itunes:owner>
+    <item>
+      <title>告别玩具级智能体：企业上下文护城河、百万行代码闭环与快慢双系统编排</title>
+      <guid isPermaLink="false">yt-podcast-digest_20261203_060948_cceb7f</guid>
+      <pubDate>Thu, 03 Dec 2026 06:09:48 +0000</pubDate>
+      <description>本期节目精选 AI Engineer 大会最新发布的重磅技术分享，深入探讨 AI 智能体从概念验证走向核心生产系统的三大工程支柱：第一，当大模型、MCP 工具协议与技能包全面商品化后，为什么唯有将二十年非结构化档案转化为结构化数据库与三层机构认知，才能构筑真正的上下文护城河；第二，独立开发者如何借助自主智能体闭环维护一百五十万行代码的“米其林厨房”，通过高质量初始提交、自动化验证与爆炸半径控制逐步建立工程信任；第三，为什么你的自动化流程正在“过度思考”，看 UiPath 如何结合快思考的毫秒级轻量模型与慢思考的深度智能体，实现五十倍提速，并用通宵自动寻优演化出锦标赛式重排序架构。
+
+精选视频来源：
+- From Filesystems to Databases — Joe Zein, Soal Labs (AI Engineer): https://www.youtube.com/watch?v=EQHbmhPT4oY
+- Closing the Agentic Loop — Kent C. Dodds (AI Engineer): https://www.youtube.com/watch?v=Zo4hSRXD1Ww
+- Your Automation Is Overthinking It — Chibi Vikram &amp; Kevin Bernstein, UiPath (AI Engineer): https://www.youtube.com/watch?v=L7hEflQAQeg
+
+Sources:
+- From Filesystems to Databases — Joe Zein, Soal Labs (AI Engineer): https://www.youtube.com/watch?v=EQHbmhPT4oY
+- Closing the Agentic Loop — Kent C. Dodds (AI Engineer): https://www.youtube.com/watch?v=Zo4hSRXD1Ww
+- Your Automation Is Overthinking It — Chibi Vikram &amp; Kevin Bernstein, UiPath (AI Engineer): https://www.youtube.com/watch?v=L7hEflQAQeg</description>
+      <itunes:summary>本期节目精选 AI Engineer 大会最新发布的重磅技术分享，深入探讨 AI 智能体从概念验证走向核心生产系统的三大工程支柱：第一，当大模型、MCP 工具协议与技能包全面商品化后，为什么唯有将二十年非结构化档案转化为结构化数据库与三层机构认知，才能构筑真正的上下文护城河；第二，独立开发者如何借助自主智能体闭环维护一百五十万行代码的“米其林厨房”，通过高质量初始提交、自动化验证与爆炸半径控制逐步建立工程信任；第三，为什么你的自动化流程正在“过度思考”，看 UiPath 如何结合快思考的毫秒级轻量模型与慢思考的深度智能体，实现五十倍提速，并用通宵自动寻优演化出锦标赛式重排序架构。
+
+精选视频来源：
+- From Filesystems to Databases — Joe Zein, Soal Labs (AI Engineer): https://www.youtube.com/watch?v=EQHbmhPT4oY
+- Closing the Agentic Loop — Kent C. Dodds (AI Engineer): https://www.youtube.com/watch?v=Zo4hSRXD1Ww
+- Your Automation Is Overthinking It — Chibi Vikram &amp; Kevin Bernstein, UiPath (AI Engineer): https://www.youtube.com/watch?v=L7hEflQAQeg
+
+Sources:
+- From Filesystems to Databases — Joe Zein, Soal Labs (AI Engineer): https://www.youtube.com/watch?v=EQHbmhPT4oY
+- Closing the Agentic Loop — Kent C. Dodds (AI Engineer): https://www.youtube.com/watch?v=Zo4hSRXD1Ww
+- Your Automation Is Overthinking It — Chibi Vikram &amp; Kevin Bernstein, UiPath (AI Engineer): https://www.youtube.com/watch?v=L7hEflQAQeg</itunes:summary>
+      <itunes:author>AI Podcast Digest</itunes:author>
+      <itunes:duration>00:11:26</itunes:duration>
+      <itunes:explicit>no</itunes:explicit>
+      <enclosure url="https://waashen.github.io/yt-podcast/episodes/digest_20261203_060948_cceb7f.mp3" length="4116096" type="audio/mpeg" />
+    </item>
     <item>
       <title>打造生产级AI智能体底座：Monaco垂直GTM实战、Fivetran数仓上下文革新与CodeMender安全编码闭环</title>
       <guid isPermaLink="false">yt-podcast-digest_20261202_060547_bb3c48</guid>
