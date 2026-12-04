@@ -6,7 +6,7 @@
     <description>自动追踪关注的 YouTube 频道与技术兴趣主题，提炼核心洞察并翻译生成约 15 分钟的中文音频播客。</description>
     <language>zh-cn</language>
     <generator>yt-podcast</generator>
-    <lastBuildDate>Fri, 04 Dec 2026 08:02:36 +0000</lastBuildDate>
+    <lastBuildDate>Fri, 04 Dec 2026 08:03:40 +0000</lastBuildDate>
     <atom:link href="https://waashen.github.io/yt-podcast/feed.xml" rel="self" type="application/rss+xml" />
     <itunes:subtitle>YouTube 频道与前沿技术自动摘要（中文版）</itunes:subtitle>
     <itunes:author>AI Podcast Digest</itunes:author>
@@ -17,6 +17,37 @@
       <itunes:name>AI Podcast Digest</itunes:name>
       <itunes:email>podcast@example.com</itunes:email>
     </itunes:owner>
+    <item>
+      <title>AI 编程智能体进化三部曲：极简底座架构、十倍推理提速与自动合并风控</title>
+      <guid isPermaLink="false">yt-podcast-digest_20261204_080340_65c654</guid>
+      <pubDate>Fri, 04 Dec 2026 08:03:40 +0000</pubDate>
+      <description>本期节目聚焦 AI Engineer 大会最新释出的三场重磅技术分享，串联起当下 AI 编程智能体从底层构建、算力加速到工程治理的完整闭环：IBM 研发专家拆解如何从零开始用一个空循环搭出工业级智能体底座；Gimlet Labs 联合创始人揭示异构芯片推理提速十倍后，工具调用如何成为新瓶颈；Qodo 创始人则直击海量 AI 代码引发的审查拥堵，提出迈向 L4 级软件工厂的合并风险评估框架。
+
+精选视频来源：
+- Should This Merge? — Itamar Friedman, Qodo (AI Engineer) - https://www.youtube.com/watch?v=u97zh6Rx8to
+- Build a Coding Agent Harness From an Empty Loop — Tejas Kumar, IBM (AI Engineer) - https://www.youtube.com/watch?v=hUCn9ZnXujQ
+- What Will You Build When AI Is 10x Faster? — Natalie Serrino, Gimlet Labs (AI Engineer) - https://www.youtube.com/watch?v=5cLSqc4i3WY
+
+Sources:
+- Should This Merge? — Itamar Friedman, Qodo (AI Engineer): https://www.youtube.com/watch?v=u97zh6Rx8to
+- Build a Coding Agent Harness From an Empty Loop — Tejas Kumar, IBM (AI Engineer): https://www.youtube.com/watch?v=hUCn9ZnXujQ
+- What Will You Build When AI Is 10x Faster? — Natalie Serrino, Gimlet Labs (AI Engineer): https://www.youtube.com/watch?v=5cLSqc4i3WY</description>
+      <itunes:summary>本期节目聚焦 AI Engineer 大会最新释出的三场重磅技术分享，串联起当下 AI 编程智能体从底层构建、算力加速到工程治理的完整闭环：IBM 研发专家拆解如何从零开始用一个空循环搭出工业级智能体底座；Gimlet Labs 联合创始人揭示异构芯片推理提速十倍后，工具调用如何成为新瓶颈；Qodo 创始人则直击海量 AI 代码引发的审查拥堵，提出迈向 L4 级软件工厂的合并风险评估框架。
+
+精选视频来源：
+- Should This Merge? — Itamar Friedman, Qodo (AI Engineer) - https://www.youtube.com/watch?v=u97zh6Rx8to
+- Build a Coding Agent Harness From an Empty Loop — Tejas Kumar, IBM (AI Engineer) - https://www.youtube.com/watch?v=hUCn9ZnXujQ
+- What Will You Build When AI Is 10x Faster? — Natalie Serrino, Gimlet Labs (AI Engineer) - https://www.youtube.com/watch?v=5cLSqc4i3WY
+
+Sources:
+- Should This Merge? — Itamar Friedman, Qodo (AI Engineer): https://www.youtube.com/watch?v=u97zh6Rx8to
+- Build a Coding Agent Harness From an Empty Loop — Tejas Kumar, IBM (AI Engineer): https://www.youtube.com/watch?v=hUCn9ZnXujQ
+- What Will You Build When AI Is 10x Faster? — Natalie Serrino, Gimlet Labs (AI Engineer): https://www.youtube.com/watch?v=5cLSqc4i3WY</itunes:summary>
+      <itunes:author>AI Podcast Digest</itunes:author>
+      <itunes:duration>00:11:51</itunes:duration>
+      <itunes:explicit>no</itunes:explicit>
+      <enclosure url="https://waashen.github.io/yt-podcast/episodes/digest_20261204_080340_65c654.mp3" length="4266288" type="audio/mpeg" />
+    </item>
     <item>
       <title>AI 编程智能体进化三部曲：极简底座架构、十倍推理提速与自动合并风控</title>
       <guid isPermaLink="false">yt-podcast-digest_20261204_080236_da3843</guid>
