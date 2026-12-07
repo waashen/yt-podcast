@@ -6,7 +6,7 @@
     <description>自动追踪关注的 YouTube 频道与技术兴趣主题，提炼核心洞察并翻译生成约 15 分钟的中文音频播客。</description>
     <language>zh-cn</language>
     <generator>yt-podcast</generator>
-    <lastBuildDate>Fri, 04 Dec 2026 08:03:40 +0000</lastBuildDate>
+    <lastBuildDate>Mon, 07 Dec 2026 07:00:08 +0000</lastBuildDate>
     <atom:link href="https://waashen.github.io/yt-podcast/feed.xml" rel="self" type="application/rss+xml" />
     <itunes:subtitle>YouTube 频道与前沿技术自动摘要（中文版）</itunes:subtitle>
     <itunes:author>AI Podcast Digest</itunes:author>
@@ -17,6 +17,41 @@
       <itunes:name>AI Podcast Digest</itunes:name>
       <itunes:email>podcast@example.com</itunes:email>
     </itunes:owner>
+    <item>
+      <title>智能体工程全栈进化：机器信任边界、推理路由、本地记忆与A2UI生成式交互</title>
+      <guid isPermaLink="false">yt-podcast-digest_20261207_070008_ab3d5f</guid>
+      <pubDate>Mon, 07 Dec 2026 07:00:08 +0000</pubDate>
+      <description>本期节目聚焦 AI 智能体（Agent）从原型走向成熟生产与日常工作流的四大核心工程维度：Anthropic 深入拆解“机器信任”的制度化设计与动态权限边界；Baseten 分享编码智能体在前沿大模型与轻量模型之间的帕累托最优推理路由；技术博主 Tina Huang 演示如何用树莓派打造跨平台、防封号锁定的本地永久 AI 记忆中枢 Pi Brain；Google Cloud 团队则通过 A2UI 探讨组件化生成式界面如何让智能体告别纯文本命令行时代。
+
+本期涵盖视频来源：
+- Machine Trust — CJ Avilla, Anthropic (AI Engineer): https://www.youtube.com/watch?v=_uyN-ie7L9g
+- Inference Engineering for Coding Agents — Philip Kiely, Baseten (AI Engineer): https://www.youtube.com/watch?v=u-Gy1PQ4dYw
+- Local AI Memory (build with me) (Tina Huang): https://www.youtube.com/watch?v=nPeqb7so9L4
+- Generative UI with A2UI (Google Cloud Tech): https://www.youtube.com/watch?v=gHULwPDLQrI
+
+Sources:
+- Machine Trust — CJ Avilla, Anthropic (AI Engineer): https://www.youtube.com/watch?v=_uyN-ie7L9g
+- Inference Engineering for Coding Agents — Philip Kiely, Baseten (AI Engineer): https://www.youtube.com/watch?v=u-Gy1PQ4dYw
+- Local AI Memory (build with me) (Tina Huang): https://www.youtube.com/watch?v=nPeqb7so9L4
+- Generative UI with A2UI (Google Cloud Tech): https://www.youtube.com/watch?v=gHULwPDLQrI</description>
+      <itunes:summary>本期节目聚焦 AI 智能体（Agent）从原型走向成熟生产与日常工作流的四大核心工程维度：Anthropic 深入拆解“机器信任”的制度化设计与动态权限边界；Baseten 分享编码智能体在前沿大模型与轻量模型之间的帕累托最优推理路由；技术博主 Tina Huang 演示如何用树莓派打造跨平台、防封号锁定的本地永久 AI 记忆中枢 Pi Brain；Google Cloud 团队则通过 A2UI 探讨组件化生成式界面如何让智能体告别纯文本命令行时代。
+
+本期涵盖视频来源：
+- Machine Trust — CJ Avilla, Anthropic (AI Engineer): https://www.youtube.com/watch?v=_uyN-ie7L9g
+- Inference Engineering for Coding Agents — Philip Kiely, Baseten (AI Engineer): https://www.youtube.com/watch?v=u-Gy1PQ4dYw
+- Local AI Memory (build with me) (Tina Huang): https://www.youtube.com/watch?v=nPeqb7so9L4
+- Generative UI with A2UI (Google Cloud Tech): https://www.youtube.com/watch?v=gHULwPDLQrI
+
+Sources:
+- Machine Trust — CJ Avilla, Anthropic (AI Engineer): https://www.youtube.com/watch?v=_uyN-ie7L9g
+- Inference Engineering for Coding Agents — Philip Kiely, Baseten (AI Engineer): https://www.youtube.com/watch?v=u-Gy1PQ4dYw
+- Local AI Memory (build with me) (Tina Huang): https://www.youtube.com/watch?v=nPeqb7so9L4
+- Generative UI with A2UI (Google Cloud Tech): https://www.youtube.com/watch?v=gHULwPDLQrI</itunes:summary>
+      <itunes:author>AI Podcast Digest</itunes:author>
+      <itunes:duration>00:14:05</itunes:duration>
+      <itunes:explicit>no</itunes:explicit>
+      <enclosure url="https://waashen.github.io/yt-podcast/episodes/digest_20261207_070008_ab3d5f.mp3" length="5071392" type="audio/mpeg" />
+    </item>
     <item>
       <title>AI 编程智能体进化三部曲：极简底座架构、十倍推理提速与自动合并风控</title>
       <guid isPermaLink="false">yt-podcast-digest_20261204_080340_65c654</guid>
