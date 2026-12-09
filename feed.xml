@@ -6,7 +6,7 @@
     <description>自动追踪关注的 YouTube 频道与技术兴趣主题，提炼核心洞察并翻译生成约 15 分钟的中文音频播客。</description>
     <language>zh-cn</language>
     <generator>yt-podcast</generator>
-    <lastBuildDate>Tue, 08 Dec 2026 07:28:51 +0000</lastBuildDate>
+    <lastBuildDate>Wed, 09 Dec 2026 07:17:34 +0000</lastBuildDate>
     <atom:link href="https://waashen.github.io/yt-podcast/feed.xml" rel="self" type="application/rss+xml" />
     <itunes:subtitle>YouTube 频道与前沿技术自动摘要（中文版）</itunes:subtitle>
     <itunes:author>AI Podcast Digest</itunes:author>
@@ -17,6 +17,37 @@
       <itunes:name>AI Podcast Digest</itunes:name>
       <itunes:email>podcast@example.com</itunes:email>
     </itunes:owner>
+    <item>
+      <title>从玩具循环到生产级智能体大军：Vercel、Databricks与Google Cloud拆解企业级Agent基建三部曲</title>
+      <guid isPermaLink="false">yt-podcast-digest_20261209_071734_0bc069</guid>
+      <pubDate>Wed, 09 Dec 2026 07:17:34 +0000</pubDate>
+      <description>本期节目聚焦 2026 年末企业级 AI 智能体（Agent）从“本地玩具脚本”迈向“生产级基础设施”的三大核心工程命题。我们串联了来自 Vercel、Databricks 以及 Google Cloud 与 Datadog 的最新一线技术分享：探讨如何用 Vercel 即将正式发布 1.0 的 Eve 框架打通企业沟通渠道与权限边界；为什么 Databricks 认为多智能体协作必须建立在“可分支化现实”的数据与记忆底座之上；以及在智能体真正上线服务客户后，如何借助 Google ADK 与 Datadog 实现秒级根因排查、自动化安全质量评估与十倍成本优化。
+
+本期精选视频来源：
+- Build Your Own Agent Harness with eve and Vercel — Owen Kephart, Vercel: https://www.youtube.com/watch?v=8ySD9XA19_Y
+- The Rise of the Agent Workforce: Rethinking Agent Infrastructure — Ankit Mathur, Databricks: https://www.youtube.com/watch?v=1KedACPCONk
+- Monitoring &amp; Optimizing Production AI with Datadog &amp; Google Cloud Vertex AI: https://www.youtube.com/watch?v=vY26GE8UY0o
+
+Sources:
+- Monitoring &amp; Optimizing Production AI with Datadog &amp; Google Cloud Vertex AI (Google Cloud Tech): https://www.youtube.com/watch?v=vY26GE8UY0o
+- Build Your Own Agent Harness with eve and Vercel — Owen Kephart, Vercel (AI Engineer): https://www.youtube.com/watch?v=8ySD9XA19_Y
+- The Rise of the Agent Workforce: Rethinking Agent Infrastructure — Ankit Mathur, Databricks (AI Engineer): https://www.youtube.com/watch?v=1KedACPCONk</description>
+      <itunes:summary>本期节目聚焦 2026 年末企业级 AI 智能体（Agent）从“本地玩具脚本”迈向“生产级基础设施”的三大核心工程命题。我们串联了来自 Vercel、Databricks 以及 Google Cloud 与 Datadog 的最新一线技术分享：探讨如何用 Vercel 即将正式发布 1.0 的 Eve 框架打通企业沟通渠道与权限边界；为什么 Databricks 认为多智能体协作必须建立在“可分支化现实”的数据与记忆底座之上；以及在智能体真正上线服务客户后，如何借助 Google ADK 与 Datadog 实现秒级根因排查、自动化安全质量评估与十倍成本优化。
+
+本期精选视频来源：
+- Build Your Own Agent Harness with eve and Vercel — Owen Kephart, Vercel: https://www.youtube.com/watch?v=8ySD9XA19_Y
+- The Rise of the Agent Workforce: Rethinking Agent Infrastructure — Ankit Mathur, Databricks: https://www.youtube.com/watch?v=1KedACPCONk
+- Monitoring &amp; Optimizing Production AI with Datadog &amp; Google Cloud Vertex AI: https://www.youtube.com/watch?v=vY26GE8UY0o
+
+Sources:
+- Monitoring &amp; Optimizing Production AI with Datadog &amp; Google Cloud Vertex AI (Google Cloud Tech): https://www.youtube.com/watch?v=vY26GE8UY0o
+- Build Your Own Agent Harness with eve and Vercel — Owen Kephart, Vercel (AI Engineer): https://www.youtube.com/watch?v=8ySD9XA19_Y
+- The Rise of the Agent Workforce: Rethinking Agent Infrastructure — Ankit Mathur, Databricks (AI Engineer): https://www.youtube.com/watch?v=1KedACPCONk</itunes:summary>
+      <itunes:author>AI Podcast Digest</itunes:author>
+      <itunes:duration>00:11:35</itunes:duration>
+      <itunes:explicit>no</itunes:explicit>
+      <enclosure url="https://waashen.github.io/yt-podcast/episodes/digest_20261209_071734_0bc069.mp3" length="4167648" type="audio/mpeg" />
+    </item>
     <item>
       <title>智能体工程进化论：亚秒级沙箱底座、砍掉九成工具的极简框架与零技术债代码迁移</title>
       <guid isPermaLink="false">yt-podcast-digest_20261208_072851_45a87d</guid>
