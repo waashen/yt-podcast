@@ -6,7 +6,7 @@
     <description>自动追踪关注的 YouTube 频道与技术兴趣主题，提炼核心洞察并翻译生成约 15 分钟的中文音频播客。</description>
     <language>zh-cn</language>
     <generator>yt-podcast</generator>
-    <lastBuildDate>Wed, 09 Dec 2026 07:17:34 +0000</lastBuildDate>
+    <lastBuildDate>Thu, 10 Dec 2026 09:23:07 +0000</lastBuildDate>
     <atom:link href="https://waashen.github.io/yt-podcast/feed.xml" rel="self" type="application/rss+xml" />
     <itunes:subtitle>YouTube 频道与前沿技术自动摘要（中文版）</itunes:subtitle>
     <itunes:author>AI Podcast Digest</itunes:author>
@@ -17,6 +17,37 @@
       <itunes:name>AI Podcast Digest</itunes:name>
       <itunes:email>podcast@example.com</itunes:email>
     </itunes:owner>
+    <item>
+      <title>谷歌云端智能体全栈进化：微虚拟机架构、托管沙盒API、智能语音与Bigtable秒级运维闭环</title>
+      <guid isPermaLink="false">yt-podcast-digest_20261210_092307_5f295b</guid>
+      <pubDate>Thu, 10 Dec 2026 09:23:07 +0000</pubDate>
+      <description>本期节目聚焦谷歌围绕企业级与云原生 AI 智能体推出的四项重磅技术更新：从专为企业办公打造的通用智能体 Gemini Agent 及其底层微虚拟机计算引擎，到把 Antigravity 运行框架封装进一行请求的 Gemini 托管智能体 API，再到能够自动过滤口误的智能语音转写与提示词定制语音合成，最后深入一线生产故障场景，看 Bigtable 对话式分析与托管 MCP 服务如何在降低百分之九十九 Token 成本的同时，五分钟内完成实时支付排障与四毫秒路由止损。
+
+- Conversational Analytics for Bigtable: Live NoSQL triage to action in under 5 minutes (Google Cloud Tech): https://www.youtube.com/watch?v=pXzSliUZVS8
+- What's new with the Gemini agent: live demos from Google team (Google Cloud Tech): https://www.youtube.com/watch?v=-RuXtqLT0Cc
+- AFK Engineering (Part 2): Gemini Managed Agents — Philipp Schmid, Google DeepMind (AI Engineer): https://www.youtube.com/watch?v=8y9S9nh60zQ
+- AFK Engineering (Part 3): Gemini Audio &amp; Live API — Thor Schaeff, Google DeepMind (AI Engineer): https://www.youtube.com/watch?v=G1vNAkHrKIQ
+
+Sources:
+- Conversational Analytics for Bigtable: Live NoSQL triage to action in under 5 minutes (Google Cloud Tech): https://www.youtube.com/watch?v=pXzSliUZVS8
+- AFK Engineering (Part 3): Gemini Audio &amp; Live API — Thor Schaeff, Google DeepMind (AI Engineer): https://www.youtube.com/watch?v=G1vNAkHrKIQ
+- AFK Engineering (Part 2): Gemini Managed Agents — Philipp Schmid, Google DeepMind (AI Engineer): https://www.youtube.com/watch?v=8y9S9nh60zQ</description>
+      <itunes:summary>本期节目聚焦谷歌围绕企业级与云原生 AI 智能体推出的四项重磅技术更新：从专为企业办公打造的通用智能体 Gemini Agent 及其底层微虚拟机计算引擎，到把 Antigravity 运行框架封装进一行请求的 Gemini 托管智能体 API，再到能够自动过滤口误的智能语音转写与提示词定制语音合成，最后深入一线生产故障场景，看 Bigtable 对话式分析与托管 MCP 服务如何在降低百分之九十九 Token 成本的同时，五分钟内完成实时支付排障与四毫秒路由止损。
+
+- Conversational Analytics for Bigtable: Live NoSQL triage to action in under 5 minutes (Google Cloud Tech): https://www.youtube.com/watch?v=pXzSliUZVS8
+- What's new with the Gemini agent: live demos from Google team (Google Cloud Tech): https://www.youtube.com/watch?v=-RuXtqLT0Cc
+- AFK Engineering (Part 2): Gemini Managed Agents — Philipp Schmid, Google DeepMind (AI Engineer): https://www.youtube.com/watch?v=8y9S9nh60zQ
+- AFK Engineering (Part 3): Gemini Audio &amp; Live API — Thor Schaeff, Google DeepMind (AI Engineer): https://www.youtube.com/watch?v=G1vNAkHrKIQ
+
+Sources:
+- Conversational Analytics for Bigtable: Live NoSQL triage to action in under 5 minutes (Google Cloud Tech): https://www.youtube.com/watch?v=pXzSliUZVS8
+- AFK Engineering (Part 3): Gemini Audio &amp; Live API — Thor Schaeff, Google DeepMind (AI Engineer): https://www.youtube.com/watch?v=G1vNAkHrKIQ
+- AFK Engineering (Part 2): Gemini Managed Agents — Philipp Schmid, Google DeepMind (AI Engineer): https://www.youtube.com/watch?v=8y9S9nh60zQ</itunes:summary>
+      <itunes:author>AI Podcast Digest</itunes:author>
+      <itunes:duration>00:11:22</itunes:duration>
+      <itunes:explicit>no</itunes:explicit>
+      <enclosure url="https://waashen.github.io/yt-podcast/episodes/digest_20261210_092307_5f295b.mp3" length="4092768" type="audio/mpeg" />
+    </item>
     <item>
       <title>从玩具循环到生产级智能体大军：Vercel、Databricks与Google Cloud拆解企业级Agent基建三部曲</title>
       <guid isPermaLink="false">yt-podcast-digest_20261209_071734_0bc069</guid>
