@@ -6,7 +6,7 @@
     <description>自动追踪关注的 YouTube 频道与技术兴趣主题，提炼核心洞察并翻译生成约 15 分钟的中文音频播客。</description>
     <language>zh-cn</language>
     <generator>yt-podcast</generator>
-    <lastBuildDate>Thu, 10 Dec 2026 09:23:07 +0000</lastBuildDate>
+    <lastBuildDate>Fri, 11 Dec 2026 06:04:58 +0000</lastBuildDate>
     <atom:link href="https://waashen.github.io/yt-podcast/feed.xml" rel="self" type="application/rss+xml" />
     <itunes:subtitle>YouTube 频道与前沿技术自动摘要（中文版）</itunes:subtitle>
     <itunes:author>AI Podcast Digest</itunes:author>
@@ -17,6 +17,37 @@
       <itunes:name>AI Podcast Digest</itunes:name>
       <itunes:email>podcast@example.com</itunes:email>
     </itunes:owner>
+    <item>
+      <title>从提示词到闭环工程：AI智能体底座、语义搜索与安全软件工厂</title>
+      <guid isPermaLink="false">yt-podcast-digest_20261211_060458_df6756</guid>
+      <pubDate>Fri, 11 Dec 2026 06:04:58 +0000</pubDate>
+      <description>本期节目聚焦 2026 年底 AI 工程领域最核心的范式转移——从单次提示词工程迈向系统化的“闭环工程”（Loop Engineering）。我们串联了来自 Google Cloud Tech 与 AI Engineer 峰会的三场最新深度分享：首先拆解 Google 工程师提出的生产级智能体运行底座（Harness）四层架构；接着跟随 Exa 首席技术官 Jeffrey Pinner 的最新数据，看 AI 智能体如何重塑互联网搜索并突破参数化记忆盲区；最后由 Sonar 资深工程师 Andrew Finch 带我们走进企业级“安全软件工厂”，探讨当代码不再稀缺时，如何用四重防御闭环构建工程信心。
+
+参考视频：
+- What is loop engineering? A Google engineer explains (Google Cloud Tech): https://www.youtube.com/watch?v=RsltNNz4Fzk
+- What Your AI Doesn't Know: The Latest Trends in Agent Searches — Jeffrey Pinner, Exa (AI Engineer): https://www.youtube.com/watch?v=4P4T9fvAsmA
+- Building a Safe Software Factory — Andrew Finch, Sonar (AI Engineer): https://www.youtube.com/watch?v=c3Zw3I_aowU
+
+Sources:
+- What is loop engineering? A Google engineer explains (Google Cloud Tech): https://www.youtube.com/watch?v=RsltNNz4Fzk
+- What Your AI Doesn't Know: The Latest Trends in Agent Searches — Jeffrey Pinner, Exa (AI Engineer): https://www.youtube.com/watch?v=4P4T9fvAsmA
+- Building a Safe Software Factory — Andrew Finch, Sonar (AI Engineer): https://www.youtube.com/watch?v=c3Zw3I_aowU</description>
+      <itunes:summary>本期节目聚焦 2026 年底 AI 工程领域最核心的范式转移——从单次提示词工程迈向系统化的“闭环工程”（Loop Engineering）。我们串联了来自 Google Cloud Tech 与 AI Engineer 峰会的三场最新深度分享：首先拆解 Google 工程师提出的生产级智能体运行底座（Harness）四层架构；接着跟随 Exa 首席技术官 Jeffrey Pinner 的最新数据，看 AI 智能体如何重塑互联网搜索并突破参数化记忆盲区；最后由 Sonar 资深工程师 Andrew Finch 带我们走进企业级“安全软件工厂”，探讨当代码不再稀缺时，如何用四重防御闭环构建工程信心。
+
+参考视频：
+- What is loop engineering? A Google engineer explains (Google Cloud Tech): https://www.youtube.com/watch?v=RsltNNz4Fzk
+- What Your AI Doesn't Know: The Latest Trends in Agent Searches — Jeffrey Pinner, Exa (AI Engineer): https://www.youtube.com/watch?v=4P4T9fvAsmA
+- Building a Safe Software Factory — Andrew Finch, Sonar (AI Engineer): https://www.youtube.com/watch?v=c3Zw3I_aowU
+
+Sources:
+- What is loop engineering? A Google engineer explains (Google Cloud Tech): https://www.youtube.com/watch?v=RsltNNz4Fzk
+- What Your AI Doesn't Know: The Latest Trends in Agent Searches — Jeffrey Pinner, Exa (AI Engineer): https://www.youtube.com/watch?v=4P4T9fvAsmA
+- Building a Safe Software Factory — Andrew Finch, Sonar (AI Engineer): https://www.youtube.com/watch?v=c3Zw3I_aowU</itunes:summary>
+      <itunes:author>AI Podcast Digest</itunes:author>
+      <itunes:duration>00:11:57</itunes:duration>
+      <itunes:explicit>no</itunes:explicit>
+      <enclosure url="https://waashen.github.io/yt-podcast/episodes/digest_20261211_060458_df6756.mp3" length="4300416" type="audio/mpeg" />
+    </item>
     <item>
       <title>谷歌云端智能体全栈进化：微虚拟机架构、托管沙盒API、智能语音与Bigtable秒级运维闭环</title>
       <guid isPermaLink="false">yt-podcast-digest_20261210_092307_5f295b</guid>
