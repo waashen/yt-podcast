@@ -6,7 +6,7 @@
     <description>自动追踪关注的 YouTube 频道与技术兴趣主题，提炼核心洞察并翻译生成约 15 分钟的中文音频播客。</description>
     <language>zh-cn</language>
     <generator>yt-podcast</generator>
-    <lastBuildDate>Fri, 11 Dec 2026 06:04:58 +0000</lastBuildDate>
+    <lastBuildDate>Sat, 12 Dec 2026 07:14:25 +0000</lastBuildDate>
     <atom:link href="https://waashen.github.io/yt-podcast/feed.xml" rel="self" type="application/rss+xml" />
     <itunes:subtitle>YouTube 频道与前沿技术自动摘要（中文版）</itunes:subtitle>
     <itunes:author>AI Podcast Digest</itunes:author>
@@ -17,6 +17,29 @@
       <itunes:name>AI Podcast Digest</itunes:name>
       <itunes:email>podcast@example.com</itunes:email>
     </itunes:owner>
+    <item>
+      <title>把大模型装进自己的电脑：本地AI的底层逻辑、量化魔法与实战选型指南</title>
+      <guid isPermaLink="false">yt-podcast-digest_20261212_071425_fb607e</guid>
+      <pubDate>Sat, 12 Dec 2026 07:14:25 +0000</pubDate>
+      <description>本期节目深度解读知名科技创作者 Tina Huang 最新发布的本地 AI 实战指南《Local AI In 19 Minutes》。在云端大模型触手可及的 2026 年末，为什么越来越多的开发者与创作者开始搭建完全属于自己的本地 AI 系统？我们从云端与本地 AI 的底层运行差异出发，系统拆解本地部署的铁三角架构：如何根据在线时长、内存容量与内存带宽挑选硬件；如何借助“模型量化”（Quantization）这项关键压缩技术，以及极简的手算公式选出最匹配自己设备的 Qwen、Gemma 或 DeepSeek 开源模型；以及如何在底层推理引擎 llama.cpp 与易用生态工具 Ollama 之间做出选择，迈出打造离线、私密、零边际成本个人 AI 产品的第一步。
+
+参考视频：
+- Local AI In 19 Minutes (Tina Huang): https://www.youtube.com/watch?v=evmxl4KGqbY
+
+Sources:
+- Local AI In 19 Minutes (Tina Huang): https://www.youtube.com/watch?v=evmxl4KGqbY</description>
+      <itunes:summary>本期节目深度解读知名科技创作者 Tina Huang 最新发布的本地 AI 实战指南《Local AI In 19 Minutes》。在云端大模型触手可及的 2026 年末，为什么越来越多的开发者与创作者开始搭建完全属于自己的本地 AI 系统？我们从云端与本地 AI 的底层运行差异出发，系统拆解本地部署的铁三角架构：如何根据在线时长、内存容量与内存带宽挑选硬件；如何借助“模型量化”（Quantization）这项关键压缩技术，以及极简的手算公式选出最匹配自己设备的 Qwen、Gemma 或 DeepSeek 开源模型；以及如何在底层推理引擎 llama.cpp 与易用生态工具 Ollama 之间做出选择，迈出打造离线、私密、零边际成本个人 AI 产品的第一步。
+
+参考视频：
+- Local AI In 19 Minutes (Tina Huang): https://www.youtube.com/watch?v=evmxl4KGqbY
+
+Sources:
+- Local AI In 19 Minutes (Tina Huang): https://www.youtube.com/watch?v=evmxl4KGqbY</itunes:summary>
+      <itunes:author>AI Podcast Digest</itunes:author>
+      <itunes:duration>00:11:53</itunes:duration>
+      <itunes:explicit>no</itunes:explicit>
+      <enclosure url="https://waashen.github.io/yt-podcast/episodes/digest_20261212_071425_fb607e.mp3" length="4278240" type="audio/mpeg" />
+    </item>
     <item>
       <title>从提示词到闭环工程：AI智能体底座、语义搜索与安全软件工厂</title>
       <guid isPermaLink="false">yt-podcast-digest_20261211_060458_df6756</guid>
