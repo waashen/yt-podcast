@@ -6,7 +6,7 @@
     <description>自动追踪关注的 YouTube 频道与技术兴趣主题，提炼核心洞察并翻译生成约 15 分钟的中文音频播客。</description>
     <language>zh-cn</language>
     <generator>yt-podcast</generator>
-    <lastBuildDate>Sat, 12 Dec 2026 07:14:25 +0000</lastBuildDate>
+    <lastBuildDate>Sun, 13 Dec 2026 06:18:36 +0000</lastBuildDate>
     <atom:link href="https://waashen.github.io/yt-podcast/feed.xml" rel="self" type="application/rss+xml" />
     <itunes:subtitle>YouTube 频道与前沿技术自动摘要（中文版）</itunes:subtitle>
     <itunes:author>AI Podcast Digest</itunes:author>
@@ -17,6 +17,41 @@
       <itunes:name>AI Podcast Digest</itunes:name>
       <itunes:email>podcast@example.com</itunes:email>
     </itunes:owner>
+    <item>
+      <title>从代码门禁到全天候智能体集群：AI工程团队如何建立可验证的信任体系</title>
+      <guid isPermaLink="false">yt-podcast-digest_20261213_061836_e63f87</guid>
+      <pubDate>Sun, 13 Dec 2026 06:18:36 +0000</pubDate>
+      <description>本期节目聚焦 2026 年末 AI 软件工程与企业自动化的核心命题——当编程智能体与智能体集群深入接管研发与运维，人类工程师该如何验证、审查并安全地赋予它们自主权？我们精选了四场最新一线实战分享，从单次代码提交的确定性硬门禁、二十万行超大代码变更的六步多模态审查法，一路聊到围绕人构建的渐进式软件工厂，以及全天候守护企业安全与稳定性的智能体集群架构。
+
+精选视频来源：
+- How to trust your AI coding agents (Google Cloud Tech): https://www.youtube.com/watch?v=_u-5XEu8fiU
+- How to review AI-generated code (6-Step Guide) (Google Cloud Tech): https://www.youtube.com/watch?v=otF2zoef_b4
+- Earning Autonomy: From Missions to Workstreams — Luke Alvoeiro, Factory (AI Engineer): https://www.youtube.com/watch?v=PEkRWqhBbl4
+- What It Takes to Run a Company on Agent Swarms — Karan Vaidya, Composio (AI Engineer): https://www.youtube.com/watch?v=UexsaUJzmjg
+
+Sources:
+- How to review AI-generated code (6-Step Guide) (Google Cloud Tech): https://www.youtube.com/watch?v=otF2zoef_b4
+- What It Takes to Run a Company on Agent Swarms — Karan Vaidya, Composio (AI Engineer): https://www.youtube.com/watch?v=UexsaUJzmjg
+- How to trust your AI coding agents (Google Cloud Tech): https://www.youtube.com/watch?v=_u-5XEu8fiU
+- Earning Autonomy: From Missions to Workstreams — Luke Alvoeiro, Factory (AI Engineer): https://www.youtube.com/watch?v=PEkRWqhBbl4</description>
+      <itunes:summary>本期节目聚焦 2026 年末 AI 软件工程与企业自动化的核心命题——当编程智能体与智能体集群深入接管研发与运维，人类工程师该如何验证、审查并安全地赋予它们自主权？我们精选了四场最新一线实战分享，从单次代码提交的确定性硬门禁、二十万行超大代码变更的六步多模态审查法，一路聊到围绕人构建的渐进式软件工厂，以及全天候守护企业安全与稳定性的智能体集群架构。
+
+精选视频来源：
+- How to trust your AI coding agents (Google Cloud Tech): https://www.youtube.com/watch?v=_u-5XEu8fiU
+- How to review AI-generated code (6-Step Guide) (Google Cloud Tech): https://www.youtube.com/watch?v=otF2zoef_b4
+- Earning Autonomy: From Missions to Workstreams — Luke Alvoeiro, Factory (AI Engineer): https://www.youtube.com/watch?v=PEkRWqhBbl4
+- What It Takes to Run a Company on Agent Swarms — Karan Vaidya, Composio (AI Engineer): https://www.youtube.com/watch?v=UexsaUJzmjg
+
+Sources:
+- How to review AI-generated code (6-Step Guide) (Google Cloud Tech): https://www.youtube.com/watch?v=otF2zoef_b4
+- What It Takes to Run a Company on Agent Swarms — Karan Vaidya, Composio (AI Engineer): https://www.youtube.com/watch?v=UexsaUJzmjg
+- How to trust your AI coding agents (Google Cloud Tech): https://www.youtube.com/watch?v=_u-5XEu8fiU
+- Earning Autonomy: From Missions to Workstreams — Luke Alvoeiro, Factory (AI Engineer): https://www.youtube.com/watch?v=PEkRWqhBbl4</itunes:summary>
+      <itunes:author>AI Podcast Digest</itunes:author>
+      <itunes:duration>00:11:21</itunes:duration>
+      <itunes:explicit>no</itunes:explicit>
+      <enclosure url="https://waashen.github.io/yt-podcast/episodes/digest_20261213_061836_e63f87.mp3" length="4086576" type="audio/mpeg" />
+    </item>
     <item>
       <title>把大模型装进自己的电脑：本地AI的底层逻辑、量化魔法与实战选型指南</title>
       <guid isPermaLink="false">yt-podcast-digest_20261212_071425_fb607e</guid>
