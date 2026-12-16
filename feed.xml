@@ -6,7 +6,7 @@
     <description>自动追踪关注的 YouTube 频道与技术兴趣主题，提炼核心洞察并翻译生成约 15 分钟的中文音频播客。</description>
     <language>zh-cn</language>
     <generator>yt-podcast</generator>
-    <lastBuildDate>Sun, 13 Dec 2026 06:18:36 +0000</lastBuildDate>
+    <lastBuildDate>Wed, 16 Dec 2026 06:06:17 +0000</lastBuildDate>
     <atom:link href="https://waashen.github.io/yt-podcast/feed.xml" rel="self" type="application/rss+xml" />
     <itunes:subtitle>YouTube 频道与前沿技术自动摘要（中文版）</itunes:subtitle>
     <itunes:author>AI Podcast Digest</itunes:author>
@@ -17,6 +17,39 @@
       <itunes:name>AI Podcast Digest</itunes:name>
       <itunes:email>podcast@example.com</itunes:email>
     </itunes:owner>
+    <item>
+      <title>从个人记忆维基到多人软件工厂：AI智能体如何走出玩具期进入生产级协作</title>
+      <guid isPermaLink="false">yt-podcast-digest_20261216_060617_d7a895</guid>
+      <pubDate>Wed, 16 Dec 2026 06:06:17 +0000</pubDate>
+      <description>本期播客聚焦 AI 智能体在真实工作流与软件工程落地中的四个关键跃迁：如何通过有状态的个人维基与夜间“做梦合成”机制建立持久工作记忆；PostHog 如何用自驾智能体从四十多种数据源中降噪并自动交付数万个 PR；如何用 TraceTune 与嵌入式图数据库 Relate 解决代码评审中的上下文压缩幻觉与算力成本难题；以及 DevOps 之父 Patrick Debois 对企业级“多人软件工厂”并发冲突与新一代研发基建的深度洞察。
+
+- Teach Gemini how you work: Skills, memory &amp; workflow demos (Google Cloud Tech): https://www.youtube.com/watch?v=8NE6HdDcyVU
+- Our Agents Shipped 6,000 PRs. Now They Build Features — Alex Lebedev, PostHog (AI Engineer): https://www.youtube.com/watch?v=bQp756z71R0
+- Warning: This Pull Request Contains Graphic Content — Stephen Chin &amp; Cassandra Chin (AI Engineer): https://www.youtube.com/watch?v=8DEN90VhnRo
+- Multiplayer Software Factories — Patrick Debois, Tessl (AI Engineer): https://www.youtube.com/watch?v=jff02Et8VvA
+
+Sources:
+- Teach Gemini how you work: Skills, memory &amp; workflow demos (Google Cloud Tech): https://www.youtube.com/watch?v=8NE6HdDcyVU
+- Our Agents Shipped 6,000 PRs. Now They Build Features — Alex Lebedev, PostHog (AI Engineer): https://www.youtube.com/watch?v=bQp756z71R0
+- Warning: This Pull Request Contains Graphic Content — Stephen Chin &amp; Cassandra Chin (AI Engineer): https://www.youtube.com/watch?v=8DEN90VhnRo
+- Multiplayer Software Factories — Patrick Debois, Tessl (AI Engineer): https://www.youtube.com/watch?v=jff02Et8VvA</description>
+      <itunes:summary>本期播客聚焦 AI 智能体在真实工作流与软件工程落地中的四个关键跃迁：如何通过有状态的个人维基与夜间“做梦合成”机制建立持久工作记忆；PostHog 如何用自驾智能体从四十多种数据源中降噪并自动交付数万个 PR；如何用 TraceTune 与嵌入式图数据库 Relate 解决代码评审中的上下文压缩幻觉与算力成本难题；以及 DevOps 之父 Patrick Debois 对企业级“多人软件工厂”并发冲突与新一代研发基建的深度洞察。
+
+- Teach Gemini how you work: Skills, memory &amp; workflow demos (Google Cloud Tech): https://www.youtube.com/watch?v=8NE6HdDcyVU
+- Our Agents Shipped 6,000 PRs. Now They Build Features — Alex Lebedev, PostHog (AI Engineer): https://www.youtube.com/watch?v=bQp756z71R0
+- Warning: This Pull Request Contains Graphic Content — Stephen Chin &amp; Cassandra Chin (AI Engineer): https://www.youtube.com/watch?v=8DEN90VhnRo
+- Multiplayer Software Factories — Patrick Debois, Tessl (AI Engineer): https://www.youtube.com/watch?v=jff02Et8VvA
+
+Sources:
+- Teach Gemini how you work: Skills, memory &amp; workflow demos (Google Cloud Tech): https://www.youtube.com/watch?v=8NE6HdDcyVU
+- Our Agents Shipped 6,000 PRs. Now They Build Features — Alex Lebedev, PostHog (AI Engineer): https://www.youtube.com/watch?v=bQp756z71R0
+- Warning: This Pull Request Contains Graphic Content — Stephen Chin &amp; Cassandra Chin (AI Engineer): https://www.youtube.com/watch?v=8DEN90VhnRo
+- Multiplayer Software Factories — Patrick Debois, Tessl (AI Engineer): https://www.youtube.com/watch?v=jff02Et8VvA</itunes:summary>
+      <itunes:author>AI Podcast Digest</itunes:author>
+      <itunes:duration>00:12:20</itunes:duration>
+      <itunes:explicit>no</itunes:explicit>
+      <enclosure url="https://waashen.github.io/yt-podcast/episodes/digest_20261216_060617_d7a895.mp3" length="4440096" type="audio/mpeg" />
+    </item>
     <item>
       <title>从代码门禁到全天候智能体集群：AI工程团队如何建立可验证的信任体系</title>
       <guid isPermaLink="false">yt-podcast-digest_20261213_061836_e63f87</guid>
