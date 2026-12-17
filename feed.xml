@@ -6,7 +6,7 @@
     <description>自动追踪关注的 YouTube 频道与技术兴趣主题，提炼核心洞察并翻译生成约 15 分钟的中文音频播客。</description>
     <language>zh-cn</language>
     <generator>yt-podcast</generator>
-    <lastBuildDate>Wed, 16 Dec 2026 06:06:17 +0000</lastBuildDate>
+    <lastBuildDate>Thu, 17 Dec 2026 06:03:52 +0000</lastBuildDate>
     <atom:link href="https://waashen.github.io/yt-podcast/feed.xml" rel="self" type="application/rss+xml" />
     <itunes:subtitle>YouTube 频道与前沿技术自动摘要（中文版）</itunes:subtitle>
     <itunes:author>AI Podcast Digest</itunes:author>
@@ -17,6 +17,33 @@
       <itunes:name>AI Podcast Digest</itunes:name>
       <itunes:email>podcast@example.com</itunes:email>
     </itunes:owner>
+    <item>
+      <title>AI编程下半场：用Sonar Gitar守住CI代码验证，用AWS Kiro Crew打造智能体软件工厂</title>
+      <guid isPermaLink="false">yt-podcast-digest_20261217_060352_874420</guid>
+      <pubDate>Thu, 17 Dec 2026 06:03:52 +0000</pubDate>
+      <description>当 AI 编程智能体写代码的速度远超人类审查极限，软件工程真正的瓶颈已经转移到了“代码生成”的上下游两端：上游如何消化每天涌入的数百个需求与缺陷？下游又如何确保智能体海量产出的代码真正符合架构规范并通过持续集成？本期节目深入拆解 AI Engineer 最新公布的两场实战工作坊，带你了解 Sonar 推出的 CI 代码变更验证智能体 Gitar 如何诊断构建失败并自动迭代修复，以及 AWS 开源的 Kiro Crew 如何打破单一聊天框局限，用“智能体操作系统 + 定制看板应用”每天自动化分拣与处理近两百个 GitHub Issue。
+
+本期精选视频来源：
+- Hands-on Gitar: An AI Code Verification Agent for Your CI — Taylor Luttrell-Williams, Sonar (AI Engineer): https://www.youtube.com/watch?v=d9EXwn1Eshs
+- Build Your First Kiro Crew App — Arundeep Nagaraj &amp; Dan Kiuna, AWS (AI Engineer): https://www.youtube.com/watch?v=5jxA7FRxFso
+
+Sources:
+- Hands-on Gitar: An AI Code Verification Agent for Your CI — Taylor Luttrell-Williams, Sonar (AI Engineer): https://www.youtube.com/watch?v=d9EXwn1Eshs
+- Build Your First Kiro Crew App — Arundeep Nagaraj &amp; Dan Kiuna, AWS (AI Engineer): https://www.youtube.com/watch?v=5jxA7FRxFso</description>
+      <itunes:summary>当 AI 编程智能体写代码的速度远超人类审查极限，软件工程真正的瓶颈已经转移到了“代码生成”的上下游两端：上游如何消化每天涌入的数百个需求与缺陷？下游又如何确保智能体海量产出的代码真正符合架构规范并通过持续集成？本期节目深入拆解 AI Engineer 最新公布的两场实战工作坊，带你了解 Sonar 推出的 CI 代码变更验证智能体 Gitar 如何诊断构建失败并自动迭代修复，以及 AWS 开源的 Kiro Crew 如何打破单一聊天框局限，用“智能体操作系统 + 定制看板应用”每天自动化分拣与处理近两百个 GitHub Issue。
+
+本期精选视频来源：
+- Hands-on Gitar: An AI Code Verification Agent for Your CI — Taylor Luttrell-Williams, Sonar (AI Engineer): https://www.youtube.com/watch?v=d9EXwn1Eshs
+- Build Your First Kiro Crew App — Arundeep Nagaraj &amp; Dan Kiuna, AWS (AI Engineer): https://www.youtube.com/watch?v=5jxA7FRxFso
+
+Sources:
+- Hands-on Gitar: An AI Code Verification Agent for Your CI — Taylor Luttrell-Williams, Sonar (AI Engineer): https://www.youtube.com/watch?v=d9EXwn1Eshs
+- Build Your First Kiro Crew App — Arundeep Nagaraj &amp; Dan Kiuna, AWS (AI Engineer): https://www.youtube.com/watch?v=5jxA7FRxFso</itunes:summary>
+      <itunes:author>AI Podcast Digest</itunes:author>
+      <itunes:duration>00:14:38</itunes:duration>
+      <itunes:explicit>no</itunes:explicit>
+      <enclosure url="https://waashen.github.io/yt-podcast/episodes/digest_20261217_060352_874420.mp3" length="5268240" type="audio/mpeg" />
+    </item>
     <item>
       <title>从个人记忆维基到多人软件工厂：AI智能体如何走出玩具期进入生产级协作</title>
       <guid isPermaLink="false">yt-podcast-digest_20261216_060617_d7a895</guid>
