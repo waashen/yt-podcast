@@ -6,7 +6,7 @@
     <description>自动追踪关注的 YouTube 频道与技术兴趣主题，提炼核心洞察并翻译生成约 15 分钟的中文音频播客。</description>
     <language>zh-cn</language>
     <generator>yt-podcast</generator>
-    <lastBuildDate>Thu, 17 Dec 2026 06:03:52 +0000</lastBuildDate>
+    <lastBuildDate>Fri, 18 Dec 2026 09:30:07 +0000</lastBuildDate>
     <atom:link href="https://waashen.github.io/yt-podcast/feed.xml" rel="self" type="application/rss+xml" />
     <itunes:subtitle>YouTube 频道与前沿技术自动摘要（中文版）</itunes:subtitle>
     <itunes:author>AI Podcast Digest</itunes:author>
@@ -17,6 +17,31 @@
       <itunes:name>AI Podcast Digest</itunes:name>
       <itunes:email>podcast@example.com</itunes:email>
     </itunes:owner>
+    <item>
+      <title>隐形防伪与私人智能体：SynthID全模态AI水印揭秘与Exa搜索架构实战</title>
+      <guid isPermaLink="false">yt-podcast-digest_20261218_093007_011fe5</guid>
+      <pubDate>Fri, 18 Dec 2026 09:30:07 +0000</pubDate>
+      <description>本期节目聚焦现代人工智能生态的一体两面：前半场深入拆解 Google DeepMind 的 SynthID 隐形数字水印技术，看它如何在图像、音频、视频和纯文本四大模态中埋入肉眼与人耳无法察觉却极其抗造的数学指纹，同时分享普通人用眼睛与耳朵识破生成式伪造的实用技巧；后半场跟随 Exa 首位前线部署工程师 Jakub Hojsan 的实战工作坊，揭秘驻留在 iMessage 与日常聊天软件里的私人智能体底层架构，探讨专为 AI 打造的搜索引擎如何通过两亿个线下兴趣点、纯抽取式高密度片段以及主动监控接口重塑智能助理体验。
+
+- How we ACTUALLY detect if something is AI (SynthID explained) — Google Cloud Tech: https://www.youtube.com/watch?v=JG828EQl9gg
+- Build a Personal Agent with Exa Search — Jakub Hojsan, Exa — AI Engineer: https://www.youtube.com/watch?v=ENfIOhcxbWg
+
+Sources:
+- How we ACTUALLY detect if something is AI (SynthID explained) (Google Cloud Tech): https://www.youtube.com/watch?v=JG828EQl9gg
+- Build a Personal Agent with Exa Search — Jakub Hojsan, Exa (AI Engineer): https://www.youtube.com/watch?v=ENfIOhcxbWg</description>
+      <itunes:summary>本期节目聚焦现代人工智能生态的一体两面：前半场深入拆解 Google DeepMind 的 SynthID 隐形数字水印技术，看它如何在图像、音频、视频和纯文本四大模态中埋入肉眼与人耳无法察觉却极其抗造的数学指纹，同时分享普通人用眼睛与耳朵识破生成式伪造的实用技巧；后半场跟随 Exa 首位前线部署工程师 Jakub Hojsan 的实战工作坊，揭秘驻留在 iMessage 与日常聊天软件里的私人智能体底层架构，探讨专为 AI 打造的搜索引擎如何通过两亿个线下兴趣点、纯抽取式高密度片段以及主动监控接口重塑智能助理体验。
+
+- How we ACTUALLY detect if something is AI (SynthID explained) — Google Cloud Tech: https://www.youtube.com/watch?v=JG828EQl9gg
+- Build a Personal Agent with Exa Search — Jakub Hojsan, Exa — AI Engineer: https://www.youtube.com/watch?v=ENfIOhcxbWg
+
+Sources:
+- How we ACTUALLY detect if something is AI (SynthID explained) (Google Cloud Tech): https://www.youtube.com/watch?v=JG828EQl9gg
+- Build a Personal Agent with Exa Search — Jakub Hojsan, Exa (AI Engineer): https://www.youtube.com/watch?v=ENfIOhcxbWg</itunes:summary>
+      <itunes:author>AI Podcast Digest</itunes:author>
+      <itunes:duration>00:11:33</itunes:duration>
+      <itunes:explicit>no</itunes:explicit>
+      <enclosure url="https://waashen.github.io/yt-podcast/episodes/digest_20261218_093007_011fe5.mp3" length="4157424" type="audio/mpeg" />
+    </item>
     <item>
       <title>AI编程下半场：用Sonar Gitar守住CI代码验证，用AWS Kiro Crew打造智能体软件工厂</title>
       <guid isPermaLink="false">yt-podcast-digest_20261217_060352_874420</guid>
