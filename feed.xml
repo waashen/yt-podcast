@@ -6,7 +6,7 @@
     <description>自动追踪关注的 YouTube 频道与技术兴趣主题，提炼核心洞察并翻译生成约 15 分钟的中文音频播客。</description>
     <language>zh-cn</language>
     <generator>yt-podcast</generator>
-    <lastBuildDate>Fri, 18 Dec 2026 09:30:07 +0000</lastBuildDate>
+    <lastBuildDate>Sat, 19 Dec 2026 08:17:52 +0000</lastBuildDate>
     <atom:link href="https://waashen.github.io/yt-podcast/feed.xml" rel="self" type="application/rss+xml" />
     <itunes:subtitle>YouTube 频道与前沿技术自动摘要（中文版）</itunes:subtitle>
     <itunes:author>AI Podcast Digest</itunes:author>
@@ -17,6 +17,29 @@
       <itunes:name>AI Podcast Digest</itunes:name>
       <itunes:email>podcast@example.com</itunes:email>
     </itunes:owner>
+    <item>
+      <title>Google Antigravity 重磅升级：Claude 与 Gemini 同场协作、Helium 新模型与多模型智能体架构解析</title>
+      <guid isPermaLink="false">yt-podcast-digest_20261219_081752_85991c</guid>
+      <pubDate>Sat, 19 Dec 2026 08:17:52 +0000</pubDate>
+      <description>本期播客深度解读 Google Cloud Tech 最新直播分享，拆解 Google Antigravity 在企业与团队落地中的三大核心更新：首次支持通过信用卡自助开通 Gemini Enterprise 与 Google Workspace 团队版；在同一个 Google Cloud 安全边界内原生引入 Claude Opus 5.5 与 Sonnet 5.5 并实现精细化权限与计费治理；现场揭晓全新高性价比模型 Gemini Helium，以及实现“架构师加建造者”动态接力与跨模型互审的 Orchestrator 和多模型智能体协作范式。
+
+参考视频来源：
+- How to build multi-model swarms in Google Antigravity (Google Cloud Tech): https://www.youtube.com/watch?v=fFywoZYP66w
+
+Sources:
+- How to build multi-model swarms in Google Antigravity (Google Cloud Tech): https://www.youtube.com/watch?v=fFywoZYP66w</description>
+      <itunes:summary>本期播客深度解读 Google Cloud Tech 最新直播分享，拆解 Google Antigravity 在企业与团队落地中的三大核心更新：首次支持通过信用卡自助开通 Gemini Enterprise 与 Google Workspace 团队版；在同一个 Google Cloud 安全边界内原生引入 Claude Opus 5.5 与 Sonnet 5.5 并实现精细化权限与计费治理；现场揭晓全新高性价比模型 Gemini Helium，以及实现“架构师加建造者”动态接力与跨模型互审的 Orchestrator 和多模型智能体协作范式。
+
+参考视频来源：
+- How to build multi-model swarms in Google Antigravity (Google Cloud Tech): https://www.youtube.com/watch?v=fFywoZYP66w
+
+Sources:
+- How to build multi-model swarms in Google Antigravity (Google Cloud Tech): https://www.youtube.com/watch?v=fFywoZYP66w</itunes:summary>
+      <itunes:author>AI Podcast Digest</itunes:author>
+      <itunes:duration>00:10:06</itunes:duration>
+      <itunes:explicit>no</itunes:explicit>
+      <enclosure url="https://waashen.github.io/yt-podcast/episodes/digest_20261219_081752_85991c.mp3" length="3634416" type="audio/mpeg" />
+    </item>
     <item>
       <title>隐形防伪与私人智能体：SynthID全模态AI水印揭秘与Exa搜索架构实战</title>
       <guid isPermaLink="false">yt-podcast-digest_20261218_093007_011fe5</guid>
