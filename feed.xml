@@ -6,7 +6,7 @@
     <description>自动追踪关注的 YouTube 频道与技术兴趣主题，提炼核心洞察并翻译生成约 15 分钟的中文音频播客。</description>
     <language>zh-cn</language>
     <generator>yt-podcast</generator>
-    <lastBuildDate>Sat, 19 Dec 2026 08:17:52 +0000</lastBuildDate>
+    <lastBuildDate>Sat, 26 Dec 2026 03:07:12 +0000</lastBuildDate>
     <atom:link href="https://waashen.github.io/yt-podcast/feed.xml" rel="self" type="application/rss+xml" />
     <itunes:subtitle>YouTube 频道与前沿技术自动摘要（中文版）</itunes:subtitle>
     <itunes:author>AI Podcast Digest</itunes:author>
@@ -17,6 +17,33 @@
       <itunes:name>AI Podcast Digest</itunes:name>
       <itunes:email>podcast@example.com</itunes:email>
     </itunes:owner>
+    <item>
+      <title>同一模型强三倍与2027就业大洗牌：从Google Antigravity周岁复盘看AI智能体时代的开发与职业转向</title>
+      <guid isPermaLink="false">yt-podcast-digest_20261226_030712_d92fe1</guid>
+      <pubDate>Sat, 26 Dec 2026 03:07:12 +0000</pubDate>
+      <description>本期节目串联两支极具代表性的年底重磅视频，从技术一线与全球就业市场两个维度，深度剖析2026到2027年的AI智能体浪潮。前半场聚焦 Google Cloud Tech 对 Google Antigravity 诞生一周年的深度复盘：为什么完全相同的 Gemini 4 Neon 模型，放进精雕细琢的运行底座（Harness）后基准测试成绩能直接翻三倍？从单窗口辅助到十端协同、并行智能体蜂群（Swarm）与自主团队协作（Teamwork），软件工程正在发生怎样的范式转移？后半场结合 Tina Huang 对世界经济论坛《2027未来就业报告》的拆解，看看当全球近三分之一的活跃代码仓库引入编程智能体后，为什么传统网页开发与软件测试岗位跌入衰退榜，网络安全与后量子密码迁移却飙升至增长榜首，以及大学文凭信号贬值后普通人该如何构建自己的护城河。
+
+精选视频来源：
+- Same model, 3x better: Inside Google Antigravity's first year (Google Cloud Tech) - https://www.youtube.com/watch?v=dQ6nggaS1fc
+- Future of Jobs 2027 (Tina Huang) - https://www.youtube.com/watch?v=vcIk4zXtHKg
+
+Sources:
+- Same model, 3x better: Inside Google Antigravity's first year (Google Cloud Tech): https://www.youtube.com/watch?v=dQ6nggaS1fc
+- Future of Jobs 2027 (Tina Huang): https://www.youtube.com/watch?v=vcIk4zXtHKg</description>
+      <itunes:summary>本期节目串联两支极具代表性的年底重磅视频，从技术一线与全球就业市场两个维度，深度剖析2026到2027年的AI智能体浪潮。前半场聚焦 Google Cloud Tech 对 Google Antigravity 诞生一周年的深度复盘：为什么完全相同的 Gemini 4 Neon 模型，放进精雕细琢的运行底座（Harness）后基准测试成绩能直接翻三倍？从单窗口辅助到十端协同、并行智能体蜂群（Swarm）与自主团队协作（Teamwork），软件工程正在发生怎样的范式转移？后半场结合 Tina Huang 对世界经济论坛《2027未来就业报告》的拆解，看看当全球近三分之一的活跃代码仓库引入编程智能体后，为什么传统网页开发与软件测试岗位跌入衰退榜，网络安全与后量子密码迁移却飙升至增长榜首，以及大学文凭信号贬值后普通人该如何构建自己的护城河。
+
+精选视频来源：
+- Same model, 3x better: Inside Google Antigravity's first year (Google Cloud Tech) - https://www.youtube.com/watch?v=dQ6nggaS1fc
+- Future of Jobs 2027 (Tina Huang) - https://www.youtube.com/watch?v=vcIk4zXtHKg
+
+Sources:
+- Same model, 3x better: Inside Google Antigravity's first year (Google Cloud Tech): https://www.youtube.com/watch?v=dQ6nggaS1fc
+- Future of Jobs 2027 (Tina Huang): https://www.youtube.com/watch?v=vcIk4zXtHKg</itunes:summary>
+      <itunes:author>AI Podcast Digest</itunes:author>
+      <itunes:duration>00:10:51</itunes:duration>
+      <itunes:explicit>no</itunes:explicit>
+      <enclosure url="https://waashen.github.io/yt-podcast/episodes/digest_20261226_030712_d92fe1.mp3" length="3903696" type="audio/mpeg" />
+    </item>
     <item>
       <title>Google Antigravity 重磅升级：Claude 与 Gemini 同场协作、Helium 新模型与多模型智能体架构解析</title>
       <guid isPermaLink="false">yt-podcast-digest_20261219_081752_85991c</guid>
