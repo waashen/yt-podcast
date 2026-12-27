@@ -6,7 +6,7 @@
     <description>自动追踪关注的 YouTube 频道与技术兴趣主题，提炼核心洞察并翻译生成约 15 分钟的中文音频播客。</description>
     <language>zh-cn</language>
     <generator>yt-podcast</generator>
-    <lastBuildDate>Sat, 26 Dec 2026 03:07:12 +0000</lastBuildDate>
+    <lastBuildDate>Sun, 27 Dec 2026 18:58:47 +0000</lastBuildDate>
     <atom:link href="https://waashen.github.io/yt-podcast/feed.xml" rel="self" type="application/rss+xml" />
     <itunes:subtitle>YouTube 频道与前沿技术自动摘要（中文版）</itunes:subtitle>
     <itunes:author>AI Podcast Digest</itunes:author>
@@ -17,6 +17,37 @@
       <itunes:name>AI Podcast Digest</itunes:name>
       <itunes:email>podcast@example.com</itunes:email>
     </itunes:owner>
+    <item>
+      <title>2026年终AI工程全景复盘：拒绝AI垃圾代码宣言、多智能体五种协作模式与移动端混合AI变革</title>
+      <guid isPermaLink="false">yt-podcast-digest_20261227_185847_7f50bf</guid>
+      <pubDate>Sun, 27 Dec 2026 18:58:47 +0000</pubDate>
+      <description>站在2026年末回望，AI辅助编程已经跨越了“单窗口聊天写代码”的初级阶段，走向讲求工程品味、多智能体精密编排与端云混合架构的成熟期。本期节目精选 Google Cloud Tech 最新发布的三个深度技术专题：首先拆解刷屏开发者社区的《拒绝AI垃圾内容宣言》（No AI Slop Manifesto），探讨“基于结果而非过程审查”、开源模型演进与工程师个人品味边界；接着梳理 Google Antigravity 中子智能体、Boost、动态工作流、蜂群与团队协作五大多智能体模式的选型决策树；最后盘点2026年 iOS 与 Android 移动端 AI 开发的五大核心变革。
+
+本期参考视频：
+- Inside the No AI Slop Manifesto (with author Philip Kiely): https://www.youtube.com/watch?v=ByHzex844NM
+- Subagents, Boost, Workflows, Swarm, or Teamwork? Antigravity multi-agent guide: https://www.youtube.com/watch?v=BB97hQ1RvMQ
+- How mobile AI coding changed in 2026: 5 big shifts (iOS &amp; Android): https://www.youtube.com/watch?v=5wCuS-UCZ18
+
+Sources:
+- Inside the No AI Slop Manifesto (with author Philip Kiely) (Google Cloud Tech): https://www.youtube.com/watch?v=ByHzex844NM
+- How mobile AI coding changed in 2026: 5 big shifts (iOS &amp; Android) (Google Cloud Tech): https://www.youtube.com/watch?v=5wCuS-UCZ18
+- Subagents, Boost, Workflows, Swarm, or Teamwork? Antigravity multi-agent guide (Google Cloud Tech): https://www.youtube.com/watch?v=BB97hQ1RvMQ</description>
+      <itunes:summary>站在2026年末回望，AI辅助编程已经跨越了“单窗口聊天写代码”的初级阶段，走向讲求工程品味、多智能体精密编排与端云混合架构的成熟期。本期节目精选 Google Cloud Tech 最新发布的三个深度技术专题：首先拆解刷屏开发者社区的《拒绝AI垃圾内容宣言》（No AI Slop Manifesto），探讨“基于结果而非过程审查”、开源模型演进与工程师个人品味边界；接着梳理 Google Antigravity 中子智能体、Boost、动态工作流、蜂群与团队协作五大多智能体模式的选型决策树；最后盘点2026年 iOS 与 Android 移动端 AI 开发的五大核心变革。
+
+本期参考视频：
+- Inside the No AI Slop Manifesto (with author Philip Kiely): https://www.youtube.com/watch?v=ByHzex844NM
+- Subagents, Boost, Workflows, Swarm, or Teamwork? Antigravity multi-agent guide: https://www.youtube.com/watch?v=BB97hQ1RvMQ
+- How mobile AI coding changed in 2026: 5 big shifts (iOS &amp; Android): https://www.youtube.com/watch?v=5wCuS-UCZ18
+
+Sources:
+- Inside the No AI Slop Manifesto (with author Philip Kiely) (Google Cloud Tech): https://www.youtube.com/watch?v=ByHzex844NM
+- How mobile AI coding changed in 2026: 5 big shifts (iOS &amp; Android) (Google Cloud Tech): https://www.youtube.com/watch?v=5wCuS-UCZ18
+- Subagents, Boost, Workflows, Swarm, or Teamwork? Antigravity multi-agent guide (Google Cloud Tech): https://www.youtube.com/watch?v=BB97hQ1RvMQ</itunes:summary>
+      <itunes:author>AI Podcast Digest</itunes:author>
+      <itunes:duration>00:13:28</itunes:duration>
+      <itunes:explicit>no</itunes:explicit>
+      <enclosure url="https://waashen.github.io/yt-podcast/episodes/digest_20261227_185847_7f50bf.mp3" length="4848048" type="audio/mpeg" />
+    </item>
     <item>
       <title>同一模型强三倍与2027就业大洗牌：从Google Antigravity周岁复盘看AI智能体时代的开发与职业转向</title>
       <guid isPermaLink="false">yt-podcast-digest_20261226_030712_d92fe1</guid>
