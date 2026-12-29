@@ -6,7 +6,7 @@
     <description>自动追踪关注的 YouTube 频道与技术兴趣主题，提炼核心洞察并翻译生成约 15 分钟的中文音频播客。</description>
     <language>zh-cn</language>
     <generator>yt-podcast</generator>
-    <lastBuildDate>Sun, 27 Dec 2026 18:58:47 +0000</lastBuildDate>
+    <lastBuildDate>Tue, 29 Dec 2026 06:02:28 +0000</lastBuildDate>
     <atom:link href="https://waashen.github.io/yt-podcast/feed.xml" rel="self" type="application/rss+xml" />
     <itunes:subtitle>YouTube 频道与前沿技术自动摘要（中文版）</itunes:subtitle>
     <itunes:author>AI Podcast Digest</itunes:author>
@@ -17,6 +17,29 @@
       <itunes:name>AI Podcast Digest</itunes:name>
       <itunes:email>podcast@example.com</itunes:email>
     </itunes:owner>
+    <item>
+      <title>2026年终深潜：企业级AI智能体如何规模化治理与落地？谷歌云六大实战演示拆解</title>
+      <guid isPermaLink="false">yt-podcast-digest_20261229_060228_0721a7</guid>
+      <pubDate>Tue, 29 Dec 2026 06:02:28 +0000</pubDate>
+      <description>2026年12月29日播客精选：本期我们聚焦 Google Cloud Tech 的《Advent of Agents》收官直播，深度拆解企业级 AI 智能体从个人效率工具迈向大规模企业治理的核心演进。节目详细剖析了 Gemini for business 与 Gemini Agent 带来的六大实战场景，涵盖基于法务手册技能的合同修订、跨生态一季度发布规划、交互式看板与一线 SOP 培训生成、实时互联的缺陷追踪与内容规划应用，并重点探讨了 Admin Console 治理、自带 MCP 服务器、Auth Manager 权限管理、Model Armor 安全防护，以及由五个专家智能体协作应对跨工厂危机的多智能体架构。
+
+本期参考视频：
+- Govern Gemini at scale: Admin controls, security &amp; agent audits (Google Cloud Tech): https://www.youtube.com/watch?v=T0K1a-Cr0_8
+
+Sources:
+- Govern Gemini at scale: Admin controls, security &amp; agent audits (Google Cloud Tech): https://www.youtube.com/watch?v=T0K1a-Cr0_8</description>
+      <itunes:summary>2026年12月29日播客精选：本期我们聚焦 Google Cloud Tech 的《Advent of Agents》收官直播，深度拆解企业级 AI 智能体从个人效率工具迈向大规模企业治理的核心演进。节目详细剖析了 Gemini for business 与 Gemini Agent 带来的六大实战场景，涵盖基于法务手册技能的合同修订、跨生态一季度发布规划、交互式看板与一线 SOP 培训生成、实时互联的缺陷追踪与内容规划应用，并重点探讨了 Admin Console 治理、自带 MCP 服务器、Auth Manager 权限管理、Model Armor 安全防护，以及由五个专家智能体协作应对跨工厂危机的多智能体架构。
+
+本期参考视频：
+- Govern Gemini at scale: Admin controls, security &amp; agent audits (Google Cloud Tech): https://www.youtube.com/watch?v=T0K1a-Cr0_8
+
+Sources:
+- Govern Gemini at scale: Admin controls, security &amp; agent audits (Google Cloud Tech): https://www.youtube.com/watch?v=T0K1a-Cr0_8</itunes:summary>
+      <itunes:author>AI Podcast Digest</itunes:author>
+      <itunes:duration>00:14:48</itunes:duration>
+      <itunes:explicit>no</itunes:explicit>
+      <enclosure url="https://waashen.github.io/yt-podcast/episodes/digest_20261229_060228_0721a7.mp3" length="5326560" type="audio/mpeg" />
+    </item>
     <item>
       <title>2026年终AI工程全景复盘：拒绝AI垃圾代码宣言、多智能体五种协作模式与移动端混合AI变革</title>
       <guid isPermaLink="false">yt-podcast-digest_20261227_185847_7f50bf</guid>
