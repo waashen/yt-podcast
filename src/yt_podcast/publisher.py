@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 from dataclasses import dataclass
+import logging
 import os
 from pathlib import Path
 import shutil
@@ -10,6 +11,38 @@ import subprocess
 from typing import Protocol
 
 from yt_podcast.config import AppConfig
+from yt_podcast.retry import retry_sync
+
+logger = logging.getLogger(__name__)
+
+_TRANSIENT_GIT_MARKERS = (
+    "could not resolve host",
+    "connection reset",
+    "connection timed out",
+    "timed out",
+    "rpc failed",
+    "the remote end hung up",
+    "http 500",
+    "http 502",
+    "http 503",
+    "http 504",
+    "internal server error",
+    "tls",
+    "ssl_error_syscall",
+)
+
+
+def _git_error_output(exc: BaseException) -> str:
+    if not isinstance(exc, subprocess.CalledProcessError):
+        return str(exc)
+    return f"{exc.stderr or ''}\n{exc.stdout or ''}".strip()
+
+
+def _is_transient_git_push_error(exc: BaseException) -> bool:
+    if not isinstance(exc, subprocess.CalledProcessError):
+        return False
+    combined = _git_error_output(exc).lower()
+    return any(marker in combined for marker in _TRANSIENT_GIT_MARKERS)
 
 
 @dataclass(slots=True)
@@ -103,12 +136,52 @@ class GitHubPagesPublisher(LocalPublisher):
     def _run_git(
         self, *args: str, cwd: Path | None = None
     ) -> subprocess.CompletedProcess[str]:
-        return subprocess.run(
-            ["git", *args],
-            cwd=str(cwd or self.repo_root),
-            check=True,
-            capture_output=True,
-            text=True,
+        try:
+            return subprocess.run(
+                ["git", *args],
+                cwd=str(cwd or self.repo_root),
+                check=True,
+                capture_output=True,
+                text=True,
+            )
+        except subprocess.CalledProcessError as exc:
+            detail = (exc.stderr or "").strip()
+            if detail:
+                logger.warning("git %s failed: %s", " ".join(args), detail)
+            raise
+
+    def _push_with_retry(self, push_ref: str, git_cwd: Path) -> None:
+        rebased_once = False
+
+        def _do_push() -> None:
+            nonlocal rebased_once
+            try:
+                self._run_git("push", self.git_remote, push_ref, cwd=git_cwd)
+            except subprocess.CalledProcessError as exc:
+                err_lower = _git_error_output(exc).lower()
+                if (
+                    not rebased_once
+                    and ("fetch first" in err_lower or "non-fast-forward" in err_lower)
+                ):
+                    rebased_once = True
+                    logger.warning(
+                        "git push rejected (non-fast-forward); rebasing %s/%s and retrying.",
+                        self.git_remote,
+                        self.git_branch,
+                    )
+                    self._run_git(
+                        "pull", "--rebase", self.git_remote, self.git_branch, cwd=git_cwd
+                    )
+                    self._run_git("push", self.git_remote, push_ref, cwd=git_cwd)
+                    return
+                raise
+
+        retry_sync(
+            _do_push,
+            max_attempts=3,
+            base_delay=2.0,
+            is_retryable=_is_transient_git_push_error,
+            operation_name=f"git push {self.git_remote} {push_ref}",
         )
 
     def publish(
@@ -143,7 +216,7 @@ class GitHubPagesPublisher(LocalPublisher):
 
         if self.auto_push:
             push_ref = f"HEAD:{self.git_branch}" if is_worktree else self.git_branch
-            self._run_git("push", self.git_remote, push_ref, cwd=git_cwd)
+            self._push_with_retry(push_ref, git_cwd)
             status_note += f" and pushed to {self.git_remote}/{self.git_branch}"
 
         audio_url = self.audio_url_for(audio_filename) if audio_filename else ""
@@ -205,28 +278,54 @@ class S3Publisher(LocalPublisher):
         if self.access_key_id and self.secret_access_key:
             client_kwargs["aws_access_key_id"] = self.access_key_id
             client_kwargs["aws_secret_access_key"] = self.secret_access_key
+        try:
+            from botocore.config import Config as BotoConfig
+
+            client_kwargs["config"] = BotoConfig(
+                retries={"max_attempts": 4, "mode": "standard"}
+            )
+        except ImportError:
+            pass
 
         client = boto3.client("s3", **client_kwargs)
 
         if mp3_path is not None and audio_filename:
-            client.upload_file(
-                str(mp3_path),
-                self.bucket,
-                self._s3_key(f"episodes/{audio_filename}"),
-                ExtraArgs={"ContentType": "audio/mpeg"},
+            mp3_key = self._s3_key(f"episodes/{audio_filename}")
+            retry_sync(
+                lambda: client.upload_file(
+                    str(mp3_path),
+                    self.bucket,
+                    mp3_key,
+                    ExtraArgs={"ContentType": "audio/mpeg"},
+                ),
+                max_attempts=3,
+                base_delay=1.5,
+                operation_name=f"S3 upload {mp3_key}",
             )
 
-        client.put_object(
-            Bucket=self.bucket,
-            Key=self._s3_key("feed.xml"),
-            Body=feed_xml.encode("utf-8"),
-            ContentType="application/rss+xml; charset=utf-8",
+        feed_key = self._s3_key("feed.xml")
+        retry_sync(
+            lambda: client.put_object(
+                Bucket=self.bucket,
+                Key=feed_key,
+                Body=feed_xml.encode("utf-8"),
+                ContentType="application/rss+xml; charset=utf-8",
+            ),
+            max_attempts=3,
+            base_delay=1.5,
+            operation_name=f"S3 put_object {feed_key}",
         )
-        client.put_object(
-            Bucket=self.bucket,
-            Key=self._s3_key("index.html"),
-            Body=index_html.encode("utf-8"),
-            ContentType="text/html; charset=utf-8",
+        index_key = self._s3_key("index.html")
+        retry_sync(
+            lambda: client.put_object(
+                Bucket=self.bucket,
+                Key=index_key,
+                Body=index_html.encode("utf-8"),
+                ContentType="text/html; charset=utf-8",
+            ),
+            max_attempts=3,
+            base_delay=1.5,
+            operation_name=f"S3 put_object {index_key}",
         )
 
         audio_url = self.audio_url_for(audio_filename) if audio_filename else ""

@@ -11,6 +11,8 @@ import os
 from typing import Any, Callable
 import urllib.request
 
+from yt_podcast.retry import retry_sync
+
 logger = logging.getLogger(__name__)
 
 DEFAULT_AUTOMATION_TAG = "yt-podcast-automation"
@@ -52,7 +54,12 @@ class ConversationServiceClient:
             "x-antigravity-csrf-token": self.csrf_token,
         }
         body = json.dumps(payload).encode("utf-8")
-        raw = self._http_post(url, headers, body)
+        raw = retry_sync(
+            lambda: self._http_post(url, headers, body),
+            max_attempts=3,
+            base_delay=0.5,
+            operation_name=f"ConversationService.{method}",
+        )
         if not raw:
             return {}
         parsed = json.loads(raw.decode("utf-8"))

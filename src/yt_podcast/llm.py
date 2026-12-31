@@ -12,6 +12,7 @@ import re
 from typing import Protocol
 
 from yt_podcast.config import LLMConfig
+from yt_podcast.retry import retry_async, retry_sync
 from yt_podcast.youtube import DiscoveredVideo
 
 DEFAULT_PROMPTS_DIR = Path(__file__).resolve().parents[2] / "prompts"
@@ -147,12 +148,21 @@ class AntigravityLLMClient:
             ) from exc
 
         config = LocalAgentConfig(system_instructions=system_prompt)
-        chunks: list[str] = []
-        async with Agent(config) as agent:
-            response = await agent.chat(user_prompt)
-            async for token in response:
-                chunks.append(str(token))
-        return "".join(chunks).strip()
+
+        async def _run_agent() -> str:
+            chunks: list[str] = []
+            async with Agent(config) as agent:
+                response = await agent.chat(user_prompt)
+                async for token in response:
+                    chunks.append(str(token))
+            return "".join(chunks).strip()
+
+        return await retry_async(
+            _run_agent,
+            max_attempts=3,
+            base_delay=2.0,
+            operation_name="Antigravity LLM generate",
+        )
 
     def generate(self, system_prompt: str, user_prompt: str) -> str:
         return asyncio.run(self._generate_async(system_prompt, user_prompt))
@@ -180,15 +190,24 @@ class GeminiLLMClient:
             )
 
         client = genai.Client(api_key=api_key)
-        response = client.models.generate_content(
-            model=self.model,
-            contents=user_prompt,
-            config=types.GenerateContentConfig(
-                system_instruction=system_prompt,
-                temperature=0.7,
-            ),
+
+        def _call_gemini() -> str:
+            response = client.models.generate_content(
+                model=self.model,
+                contents=user_prompt,
+                config=types.GenerateContentConfig(
+                    system_instruction=system_prompt,
+                    temperature=0.7,
+                ),
+            )
+            return (response.text or "").strip()
+
+        return retry_sync(
+            _call_gemini,
+            max_attempts=3,
+            base_delay=2.0,
+            operation_name="Gemini LLM generate",
         )
-        return (response.text or "").strip()
 
 
 def create_llm_client(config: LLMConfig) -> LLMClient:

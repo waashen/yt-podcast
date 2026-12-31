@@ -13,7 +13,19 @@ import urllib.request
 import xml.etree.ElementTree as ET
 
 from yt_podcast.config import DiscoveryConfig
+from yt_podcast.retry import is_transient_exception, retry_sync
 from yt_podcast.state import StateStore
+
+_PERMANENT_TRANSCRIPT_ERRORS = frozenset(
+    {
+        "TranscriptsDisabled",
+        "NoTranscriptFound",
+        "VideoUnavailable",
+        "AgeRestricted",
+        "InvalidVideoId",
+        "NoTranscriptAvailable",
+    }
+)
 
 logger = logging.getLogger(__name__)
 
@@ -66,18 +78,27 @@ def _build_ssl_context() -> ssl.SSLContext:
 
 
 def default_http_get(url: str, timeout: int = 20) -> str:
-    """Fetch URL content as UTF-8 text using urllib."""
-    req = urllib.request.Request(
-        url,
-        headers={
-            "User-Agent": _USER_AGENT,
-            "Accept-Language": "en-US,en;q=0.9",
-        },
-    )
+    """Fetch URL content as UTF-8 text using urllib with transient-error retries."""
     ctx = _build_ssl_context()
-    with urllib.request.urlopen(req, timeout=timeout, context=ctx) as resp:
-        charset = resp.headers.get_content_charset() or "utf-8"
-        return resp.read().decode(charset, errors="replace")
+
+    def _fetch() -> str:
+        req = urllib.request.Request(
+            url,
+            headers={
+                "User-Agent": _USER_AGENT,
+                "Accept-Language": "en-US,en;q=0.9",
+            },
+        )
+        with urllib.request.urlopen(req, timeout=timeout, context=ctx) as resp:
+            charset = resp.headers.get_content_charset() or "utf-8"
+            return resp.read().decode(charset, errors="replace")
+
+    return retry_sync(
+        _fetch,
+        max_attempts=3,
+        base_delay=1.0,
+        operation_name=f"HTTP GET {url}",
+    )
 
 
 def extract_channel_id_from_html(html: str) -> str | None:
@@ -153,6 +174,9 @@ def _resolve_channel_id_via_ytdlp(url: str) -> str | None:
         "extract_flat": True,
         "playlistend": 1,
         "ignoreerrors": True,
+        "retries": 3,
+        "extractor_retries": 3,
+        "socket_timeout": 20,
     }
     try:
         with yt_dlp.YoutubeDL(opts) as ydl:
@@ -309,9 +333,21 @@ def search_videos_by_interest(query: str, max_results: int = 5) -> list[Discover
         "skip_download": True,
         "ignoreerrors": True,
         "noplaylist": True,
+        "retries": 3,
+        "extractor_retries": 3,
+        "socket_timeout": 20,
     }
-    with yt_dlp.YoutubeDL(opts) as ydl:
-        result = ydl.extract_info(search_expr, download=False)
+
+    def _run_search() -> Any:
+        with yt_dlp.YoutubeDL(opts) as ydl:
+            return ydl.extract_info(search_expr, download=False)
+
+    result = retry_sync(
+        _run_search,
+        max_attempts=3,
+        base_delay=1.5,
+        operation_name=f"yt-dlp search '{query}'",
+    )
 
     if not isinstance(result, dict):
         return []
@@ -341,6 +377,9 @@ def enrich_video_duration(video: DiscoveredVideo) -> None:
         "no_warnings": True,
         "skip_download": True,
         "ignoreerrors": True,
+        "retries": 3,
+        "extractor_retries": 3,
+        "socket_timeout": 20,
     }
     try:
         with yt_dlp.YoutubeDL(opts) as ydl:
@@ -500,14 +539,27 @@ def fetch_transcript(
         )
         return video.description[:max_chars], "description"
 
-    try:
+    def _is_retryable_transcript_error(exc: BaseException) -> bool:
+        if type(exc).__name__ in _PERMANENT_TRANSCRIPT_ERRORS:
+            return False
+        return is_transient_exception(exc)
+
+    def _load() -> Any:
         if hasattr(YouTubeTranscriptApi, "get_transcript"):
-            raw = YouTubeTranscriptApi.get_transcript(
+            return YouTubeTranscriptApi.get_transcript(
                 video.video_id, languages=languages
             )
-        else:
-            api = YouTubeTranscriptApi()
-            raw = api.fetch(video.video_id, languages=languages)
+        api = YouTubeTranscriptApi()
+        return api.fetch(video.video_id, languages=languages)
+
+    try:
+        raw = retry_sync(
+            _load,
+            max_attempts=3,
+            base_delay=1.0,
+            is_retryable=_is_retryable_transcript_error,
+            operation_name=f"fetch transcript {video.video_id}",
+        )
         text, lang = _extract_transcript_text(raw)
         if text:
             return text[:max_chars], lang or (languages[0] if languages else "unknown")

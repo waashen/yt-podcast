@@ -4,6 +4,7 @@ from pathlib import Path
 import subprocess
 import tempfile
 import unittest
+from unittest.mock import patch
 
 from yt_podcast.publisher import GitHubPagesPublisher
 
@@ -69,6 +70,37 @@ class PublisherTests(unittest.TestCase):
             self.assertIn("index.html", gh_files)
             self.assertIn("episodes/ep1.mp3", gh_files)
             self.assertEqual(_git(docs_dir, "log", "-1", "--pretty=%s"), "Publish episode 1")
+
+    def test_github_pages_publisher_retries_transient_git_push(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            docs_dir = Path(tmp) / "docs"
+            docs_dir.mkdir()
+            pub = GitHubPagesPublisher(
+                repo_root=Path(tmp),
+                output_dir=docs_dir,
+                base_url="https://user.github.io/pod",
+                auto_push=True,
+                git_branch="gh-pages",
+            )
+            calls = 0
+
+            def fake_run_git(*args: str, cwd: Path | None = None) -> subprocess.CompletedProcess[str]:
+                nonlocal calls
+                calls += 1
+                if calls == 1:
+                    raise subprocess.CalledProcessError(
+                        returncode=128,
+                        cmd=["git", *args],
+                        stderr="fatal: Could not resolve host: github.com",
+                    )
+                return subprocess.CompletedProcess(args=["git", *args], returncode=0, stdout="", stderr="")
+
+            with (
+                patch.object(pub, "_run_git", side_effect=fake_run_git),
+                patch("yt_podcast.retry.time.sleep", return_value=None),
+            ):
+                pub._push_with_retry("HEAD:gh-pages", docs_dir)
+            self.assertEqual(calls, 2)
 
 
 if __name__ == "__main__":

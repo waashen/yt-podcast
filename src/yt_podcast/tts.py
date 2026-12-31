@@ -14,6 +14,7 @@ import urllib.request
 import uuid
 
 from yt_podcast.config import TTSConfig
+from yt_podcast.retry import retry_async
 
 _SENTENCE_SPLIT_RE = re.compile(r"(?<=[。！？!?])|(?<=\.)(?=\s|$)")
 _CLAUSE_SPLIT_RE = re.compile(r"(?<=[，、,;；：:])")
@@ -317,12 +318,23 @@ async def _synthesize_all_chunks_async(
     chunk_fn: Callable[[str, str, str, str], Awaitable[bytes]],
 ) -> list[bytes]:
     results: list[bytes] = []
-    for chunk in chunks:
-        audio = await chunk_fn(
-            chunk, tts_config.voice, tts_config.rate, tts_config.pitch
+    total = len(chunks)
+    for idx, chunk in enumerate(chunks, start=1):
+        async def _run_chunk() -> bytes:
+            audio = await chunk_fn(
+                chunk, tts_config.voice, tts_config.rate, tts_config.pitch
+            )
+            if not audio:
+                raise RuntimeError(f"TTS returned empty audio for chunk: {chunk[:40]}...")
+            return audio
+
+        audio = await retry_async(
+            _run_chunk,
+            max_attempts=4,
+            base_delay=1.5,
+            max_delay=15.0,
+            operation_name=f"TTS chunk {idx}/{total}",
         )
-        if not audio:
-            raise RuntimeError(f"TTS returned empty audio for chunk: {chunk[:40]}...")
         results.append(audio)
     return results
 
@@ -434,7 +446,12 @@ async def _list_voices_async(locale_prefix: str = "zh") -> list[dict[str, str]]:
             "edge-tts is required to list voices. Install it with: pip install edge-tts"
         ) from exc
 
-    voices = await edge_tts.list_voices()
+    voices = await retry_async(
+        edge_tts.list_voices,
+        max_attempts=3,
+        base_delay=1.0,
+        operation_name="list Edge TTS voices",
+    )
     filtered = [
         {
             "ShortName": str(v.get("ShortName", "")),
