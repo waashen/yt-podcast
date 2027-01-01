@@ -251,18 +251,104 @@ def parse_channel_feed_xml(
     return videos
 
 
+def _fetch_channel_videos_via_ytdlp(
+    channel_id: str,
+    max_results: int = 3,
+    source_query: str = "",
+) -> list[DiscoveredVideo]:
+    """Fallback channel video listing using yt-dlp on the channel's /videos tab."""
+    try:
+        import yt_dlp
+    except ImportError as exc:
+        raise RuntimeError(
+            "yt-dlp is required for channel fallback when RSS fails."
+        ) from exc
+
+    videos_url = f"https://www.youtube.com/channel/{channel_id}/videos"
+    opts = {
+        "quiet": True,
+        "no_warnings": True,
+        "skip_download": True,
+        "ignoreerrors": True,
+        "playlistend": max_results,
+        "retries": 3,
+        "extractor_retries": 3,
+        "socket_timeout": 20,
+    }
+
+    def _run_extract() -> Any:
+        with yt_dlp.YoutubeDL(opts) as ydl:
+            return ydl.extract_info(videos_url, download=False)
+
+    result = retry_sync(
+        _run_extract,
+        max_attempts=2,
+        base_delay=1.5,
+        operation_name=f"yt-dlp channel {channel_id}",
+    )
+
+    if not isinstance(result, dict):
+        return []
+
+    fallback_channel_name = str(
+        result.get("channel") or result.get("uploader") or result.get("title") or ""
+    ).strip()
+    entries = result.get("entries") or []
+    videos: list[DiscoveredVideo] = []
+    for entry in entries:
+        if not isinstance(entry, dict):
+            continue
+        parsed = _parse_ytdlp_entry(
+            entry,
+            source_type="channel",
+            source_query=source_query or channel_id,
+        )
+        if parsed is None:
+            continue
+        if not parsed.channel_id:
+            parsed.channel_id = channel_id
+        if parsed.channel_name == "Unknown Channel" and fallback_channel_name:
+            parsed.channel_name = fallback_channel_name
+        videos.append(parsed)
+        if len(videos) >= max_results:
+            break
+    return videos
+
+
 def fetch_channel_videos(
     channel_input: str,
     max_results: int = 3,
     state: StateStore | None = None,
     http_get: Callable[[str], str] | None = None,
+    ytdlp_fallback: Callable[[str, int, str], list[DiscoveredVideo]] | None = None,
 ) -> list[DiscoveredVideo]:
-    """Fetch recent videos from a YouTube channel's public Atom RSS feed."""
+    """Fetch recent videos from a YouTube channel's Atom RSS feed, falling back to yt-dlp."""
     channel_id = resolve_channel_id(channel_input, state=state, http_get=http_get)
     feed_url = f"https://www.youtube.com/feeds/videos.xml?channel_id={channel_id}"
     fetcher = http_get or default_http_get
-    xml_text = fetcher(feed_url)
-    videos = parse_channel_feed_xml(xml_text, source_query=channel_input)
+    videos: list[DiscoveredVideo]
+    try:
+        xml_text = fetcher(feed_url)
+        videos = parse_channel_feed_xml(xml_text, source_query=channel_input)
+    except Exception as rss_exc:
+        logger.warning(
+            "RSS feed failed for '%s' (%s): %s. Falling back to yt-dlp.",
+            channel_input,
+            channel_id,
+            rss_exc,
+        )
+        fallback_fn = ytdlp_fallback or _fetch_channel_videos_via_ytdlp
+        try:
+            videos = fallback_fn(channel_id, max_results, channel_input)
+        except Exception as fallback_exc:
+            logger.warning(
+                "yt-dlp fallback also failed for '%s' (%s): %s",
+                channel_input,
+                channel_id,
+                fallback_exc,
+            )
+            raise rss_exc from fallback_exc
+
     if state is not None and videos:
         state.cache_channel(channel_input, channel_id, videos[0].channel_name)
     return videos[:max_results]

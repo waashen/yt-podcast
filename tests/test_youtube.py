@@ -10,6 +10,7 @@ from yt_podcast.youtube import (
     DiscoveredVideo,
     _parse_ytdlp_entry,
     extract_channel_id_from_html,
+    fetch_channel_videos,
     fetch_transcript,
     filter_videos,
     parse_channel_feed_xml,
@@ -243,6 +244,52 @@ class YouTubeTests(unittest.TestCase):
         text, lang = fetch_transcript(v, languages=["en"], max_chars=500)
         self.assertTrue(len(text) > 0)
         self.assertEqual(lang, "description")
+
+    def test_fetch_channel_videos_falls_back_to_ytdlp_on_rss_error(self) -> None:
+        now = datetime(2026, 12, 31, 12, 0, tzinfo=timezone.utc)
+        fallback_calls: list[tuple[str, int, str]] = []
+
+        def failing_http_get(url: str) -> str:
+            raise RuntimeError("HTTP Error 503: Service Unavailable")
+
+        def fake_ytdlp_fallback(
+            channel_id: str, max_results: int, source_query: str
+        ) -> list[DiscoveredVideo]:
+            fallback_calls.append((channel_id, max_results, source_query))
+            return [
+                DiscoveredVideo(
+                    video_id="fb1",
+                    title="Fallback Video",
+                    channel_name="Google Cloud Tech",
+                    channel_id=channel_id,
+                    url="https://www.youtube.com/watch?v=fb1",
+                    published_at=now,
+                    duration_seconds=420,
+                    source_type="channel",
+                    source_query=source_query,
+                )
+            ]
+
+        with tempfile.TemporaryDirectory() as tmp:
+            with StateStore(Path(tmp) / "state.db") as state:
+                state.cache_channel("@googlecloudtech", "UCJS9pqu9BzkAMNTmzNMNhvg")
+                videos = fetch_channel_videos(
+                    "@googlecloudtech",
+                    max_results=3,
+                    state=state,
+                    http_get=failing_http_get,
+                    ytdlp_fallback=fake_ytdlp_fallback,
+                )
+                self.assertEqual(len(videos), 1)
+                self.assertEqual(videos[0].video_id, "fb1")
+                self.assertEqual(
+                    fallback_calls,
+                    [("UCJS9pqu9BzkAMNTmzNMNhvg", 3, "@googlecloudtech")],
+                )
+                cached = state.get_cached_channel("@googlecloudtech")
+                self.assertIsNotNone(cached)
+                assert cached is not None
+                self.assertEqual(cached[1], "Google Cloud Tech")
 
 
 if __name__ == "__main__":
